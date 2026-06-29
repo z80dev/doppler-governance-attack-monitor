@@ -2,7 +2,7 @@
   "statePath": "./data/alchemy-base-unichain-ink-2w-state.json",
   "stateFile": {
     "exists": true,
-    "updatedAt": "2026-06-29T21:36:52.318Z",
+    "updatedAt": "2026-06-29T21:54:37.378Z",
     "sizeBytes": 958230
   },
   "summary": {
@@ -10,10 +10,15 @@
     "openOrPending": 30,
     "passed": 31,
     "finalized": 40,
-    "attackCandidates": 55,
+    "attackCandidates": 63,
     "attackDescriptionMatches": 32,
     "attackExactActionMatches": 0,
     "attackShapeMatches": 23,
+    "confirmedDrained": 26,
+    "openAtRisk": 29,
+    "lpCustodyCandidates": 14,
+    "governanceControlDamage": 6,
+    "confirmedWethProceeds": "3.814901531119064624",
     "chains": [
       {
         "chainId": 8453,
@@ -53,17 +58,17 @@
       {
         "chainId": 8453,
         "chainName": "base",
-        "count": 36
+        "count": 38
       },
       {
         "chainId": 130,
         "chainName": "unichain",
-        "count": 18
+        "count": 22
       },
       {
         "chainId": 57073,
         "chainName": "ink",
-        "count": 1
+        "count": 3
       }
     ]
   },
@@ -166,13 +171,28 @@
         }
       ],
       "governanceAttack": {
-        "isCandidate": false,
+        "isCandidate": true,
         "descriptionMatch": false,
         "exactActionMatch": false,
         "actionShapeMatch": false,
-        "reasons": [],
+        "reasons": [
+          {
+            "kind": "governance-control",
+            "label": "Governance control change",
+            "detail": "Proposal changes governor, timelock, roles, voting parameters, thresholds, or ownership."
+          }
+        ],
         "exactActionFingerprint": "0x70774622f597171e323cb94625546592d54a303d:0:0xa890c9100000000000000000000000000000000000000000000000000000000000000000",
         "actionShapeFingerprint": "0xa890c910:updatetimelock address:0:36"
+      },
+      "exploitImpact": {
+        "classification": "governance-control-damage",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Governance-control action can redirect or disable timelock custody even without an immediate asset transfer."
+        ]
       }
     },
     {
@@ -286,6 +306,27 @@
         ],
         "exactActionFingerprint": "0xb5a6c6de15700ff356852acd0b29a18e6531d9fe:0:0xa9059cbb00000000000000000000000020bebaa19b432f144247cb51bfa080074022d14c000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xb5a6C6De15700FF356852ACD0b29A18e6531D9FE",
+            "assetSymbol": "PURE",
+            "assetType": "token",
+            "source": "0x7e531a8ad08f61346b8bd6ca811032c8a46afb86",
+            "recipient": "0x20bebaa19b432f144247cb51bfa080074022d14c",
+            "rawAmount": "534508402332660304534732711",
+            "formattedAmount": "534508402.332660304534732711 PURE (534508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -399,6 +440,13 @@
         ],
         "exactActionFingerprint": "0xb5a6c6de15700ff356852acd0b29a18e6531d9fe:0:0xa9059cbb00000000000000000000000086add42237f5dcdfa983a127a2fc37e10b817579000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "watchlist",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -568,6 +616,49 @@
         ],
         "exactActionFingerprint": "0xd87834f35398bd6c56eaede65a68dca0d124fc47:0:0xa9059cbb00000000000000000000000022d0f7795daac5a921d2aa59403a8b5870342a18000000000000000000000000000000000000000001ba228e8d110b3dc99673a9|0xe698a39fb03d5958e695862c4309df2594faa69f:0:0xa9059cbb000000000000000000000000e698a39fb03d5958e695862c4309df2594faa69f0000000000000000000000000000000000000000000006bb48c3b0be6c2e1360|0xe698a39fb03d5958e695862c4309df2594faa69f:0:0x89afcb4400000000000000000000000022d0f7795daac5a921d2aa59403a8b5870342a18|0x4200000000000000000000000000000000000006:0:0xa9059cbb00000000000000000000000022d0f7795daac5a921d2aa59403a8b5870342a180000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xd87834F35398bD6c56eAEDE65a68dcA0D124fc47",
+            "assetSymbol": "AUSTIN",
+            "assetType": "token",
+            "source": "0x5d4c441973f3d77dfe3b357e1d6ec26db8a40cb8",
+            "recipient": "0x22d0f7795daac5a921d2aa59403a8b5870342a18",
+            "rawAmount": "534508402332660323868636073",
+            "formattedAmount": "534508402.332660323868636073 AUSTIN (534508402332660323868636073 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0xE698a39fB03d5958E695862C4309Df2594fAA69F",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x5d4c441973f3d77dfe3b357e1d6ec26db8a40cb8",
+            "recipient": "0xe698a39fb03d5958e695862c4309df2594faa69f",
+            "rawAmount": "31788983267724652057440",
+            "formattedAmount": "31788.98326772465205744 UNI-V2 (31788983267724652057440 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x5d4c441973f3d77dfe3b357e1d6ec26db8a40cb8",
+            "recipient": "0x22d0f7795daac5a921d2aa59403a8b5870342a18",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -681,6 +772,27 @@
         ],
         "exactActionFingerprint": "0x42b0a923fc72f2b76699f7bb05687a046980b91e:0:0xa9059cbb00000000000000000000000038f749b39a67337c24df744e5ac55239f4296941000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x42b0A923fc72f2B76699f7BB05687a046980b91E",
+            "assetSymbol": "POSM",
+            "assetType": "token",
+            "source": "0xc2645086f9245717c1e00d81a08b8230a521dfcb",
+            "recipient": "0x38f749b39a67337c24df744e5ac55239f4296941",
+            "rawAmount": "534508402332660304534732711",
+            "formattedAmount": "534508402.332660304534732711 POSM (534508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -794,6 +906,27 @@
         ],
         "exactActionFingerprint": "0x4fbafea0914a3ff4f03436223909414624c2e661:0:0xa9059cbb0000000000000000000000006ed7ebc09ca096bdedc4d529b1c5a4bbbb60882d000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x4FbAFEA0914a3fF4F03436223909414624C2e661",
+            "assetSymbol": "BLUSH",
+            "assetType": "token",
+            "source": "0x0f70ccb8568648eb19ea634018572b70817a4984",
+            "recipient": "0x6ed7ebc09ca096bdedc4d529b1c5a4bbbb60882d",
+            "rawAmount": "534508402332660304534732711",
+            "formattedAmount": "534508402.332660304534732711 BLUSH (534508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -907,6 +1040,27 @@
         ],
         "exactActionFingerprint": "0x54e1d329babd6ee74f1464c39e8add4679039fa7:0:0xa9059cbb0000000000000000000000006280e9ab354eb2347109757282b03b7a0c66e151000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x54e1d329bABD6Ee74f1464c39E8aDd4679039FA7",
+            "assetSymbol": "HAYDEN",
+            "assetType": "token",
+            "source": "0x6f6fcdcb5d5f9b83850d195871ee441669bc64c5",
+            "recipient": "0x6280e9ab354eb2347109757282b03b7a0c66e151",
+            "rawAmount": "534508402332660304534732711",
+            "formattedAmount": "534508402.332660304534732711 HAYDEN (534508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -1020,6 +1174,27 @@
         ],
         "exactActionFingerprint": "0xaa0ddff7f339bbe92a82c576c37a22b09591117b:0:0xa9059cbb00000000000000000000000050e165875f061fbf55b0a3766a3d6b637d980c2b000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xAa0ddFf7f339bBe92A82c576c37a22B09591117B",
+            "assetSymbol": "🦄",
+            "assetType": "token",
+            "source": "0x476c2f5c18ab79d50189db98cd2e972a3b828319",
+            "recipient": "0x50e165875f061fbf55b0a3766a3d6b637d980c2b",
+            "rawAmount": "534508402332660304534732711",
+            "formattedAmount": "534508402.332660304534732711 🦄 (534508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -1133,6 +1308,27 @@
         ],
         "exactActionFingerprint": "0x560ef9d5abc4ac325b63686ec75ed4273e6ccbc1:0:0xa9059cbb0000000000000000000000003bb2c68993ffab07462b59033df9242eff202dd7000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x560eF9D5Abc4ac325b63686eC75eD4273e6cCBc1",
+            "assetSymbol": "UNIDOG",
+            "assetType": "token",
+            "source": "0x5507d5ee0328bc41b18162fd84b73af662db972b",
+            "recipient": "0x3bb2c68993ffab07462b59033df9242eff202dd7",
+            "rawAmount": "534508402332660304534732711",
+            "formattedAmount": "534508402.332660304534732711 UNIDOG (534508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -1246,6 +1442,27 @@
         ],
         "exactActionFingerprint": "0x8f39c315a3d744efde1bcddc9e39b05f68b4f44a:0:0xa9059cbb000000000000000000000000405058949413d7b94767890da10f9b59dd851602000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x8F39c315A3d744EFDe1bcddc9E39b05f68b4F44A",
+            "assetSymbol": "Hat",
+            "assetType": "token",
+            "source": "0x5289e8aba9476dc47395513b895d2ee15598f863",
+            "recipient": "0x405058949413d7b94767890da10f9b59dd851602",
+            "rawAmount": "534508402332660304534732711",
+            "formattedAmount": "534508402.332660304534732711 Hat (534508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -1359,6 +1576,27 @@
         ],
         "exactActionFingerprint": "0x4a1aabc3d1b6bc8b6505265856328a7ffbbe03f8:0:0xa9059cbb000000000000000000000000f22c21ae061c3e2b9e70063e84f60da99afeae1c000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x4A1AaBC3d1B6Bc8B6505265856328A7FFBBe03f8",
+            "assetSymbol": "IMAGINE",
+            "assetType": "token",
+            "source": "0xe4a865ac2ffd779bb5b9e935a64f922a5c3b186c",
+            "recipient": "0xf22c21ae061c3e2b9e70063e84f60da99afeae1c",
+            "rawAmount": "534508402332660304534732711",
+            "formattedAmount": "534508402.332660304534732711 IMAGINE (534508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -1472,6 +1710,27 @@
         ],
         "exactActionFingerprint": "0xdbf52a9b7cf4e64cde82f2e31a7d75ba61cf6d8a:0:0xa9059cbb0000000000000000000000002b841d1f2f2fa4ccc2dbcda395f3fe6e1fd7d879000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xdBF52A9b7cf4E64cDE82F2e31a7d75bA61cF6d8a",
+            "assetSymbol": "ABEDOG",
+            "assetType": "token",
+            "source": "0x30ee6d7953cd29a58c1031c881aafbd6c1a26491",
+            "recipient": "0x2b841d1f2f2fa4ccc2dbcda395f3fe6e1fd7d879",
+            "rawAmount": "534508402332660304534732711",
+            "formattedAmount": "534508402.332660304534732711 ABEDOG (534508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -1585,6 +1844,27 @@
         ],
         "exactActionFingerprint": "0xf931a62a627df4bcb366bcbc08808792dd7df022:0:0xa9059cbb000000000000000000000000c8844396bdd7d49cc1a2e461b104cf0935cf8b65000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xf931a62A627Df4BCB366bcbc08808792DD7DF022",
+            "assetSymbol": "CAT",
+            "assetType": "token",
+            "source": "0xb54eb0b7dc2a748a8e76fdae8bdcff72d9faf392",
+            "recipient": "0xc8844396bdd7d49cc1a2e461b104cf0935cf8b65",
+            "rawAmount": "534508402332660304534732711",
+            "formattedAmount": "534508402.332660304534732711 CAT (534508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -1698,6 +1978,27 @@
         ],
         "exactActionFingerprint": "0x951d4f2ae77854918b87e9a7fb1f8ac5a5dc12fa:0:0xa9059cbb000000000000000000000000acb1dd9d19e49e078f760b64525ab3bdc5dc9fd6000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x951d4F2aE77854918B87e9a7fB1F8Ac5A5Dc12Fa",
+            "assetSymbol": "ABE",
+            "assetType": "token",
+            "source": "0x7de265b321c65c7844214361ee07f0476e7d8f4d",
+            "recipient": "0xacb1dd9d19e49e078f760b64525ab3bdc5dc9fd6",
+            "rawAmount": "534508402332660304534732711",
+            "formattedAmount": "534508402.332660304534732711 ABE (534508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -1811,6 +2112,27 @@
         ],
         "exactActionFingerprint": "0xdad190dc3fdbb64a1080d2d1c160740d3d6877b0:0:0xa9059cbb00000000000000000000000021e2ce70511e4fe542a97708e89520471daa7a6600000000000000000000000000000000000000000000042c040c366f405f76a1",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0xDaD190Dc3FDbB64A1080D2d1C160740d3d6877b0",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0xe677e02256d1db433b339b5271cba3073fc239c8",
+            "recipient": "0x21e2ce70511e4fe542a97708e89520471daa7a66",
+            "rawAmount": "19701414338649122633377",
+            "formattedAmount": "19701.414338649122633377 UNI-V2 (19701414338649122633377 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -1924,6 +2246,15 @@
         ],
         "exactActionFingerprint": "0xdad190dc3fdbb64a1080d2d1c160740d3d6877b0:0:0xa9059cbb000000000000000000000000a88f1f2995858eff73653afc09258ff27f7e858d00000000000000000000000000000000000000000000042c040c366f405f76a1",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "watchlist",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -2023,13 +2354,28 @@
         }
       ],
       "governanceAttack": {
-        "isCandidate": false,
+        "isCandidate": true,
         "descriptionMatch": false,
         "exactActionMatch": false,
         "actionShapeMatch": false,
-        "reasons": [],
+        "reasons": [
+          {
+            "kind": "governance-control",
+            "label": "Governance control change",
+            "detail": "Proposal changes governor, timelock, roles, voting parameters, thresholds, or ownership."
+          }
+        ],
         "exactActionFingerprint": "0x454b47c911295c1fbb7f1940e11729484c4e254b:0:0xa890c9100000000000000000000000000000000000000000000000000000000000000000",
         "actionShapeFingerprint": "0xa890c910:updatetimelock address:0:36"
+      },
+      "exploitImpact": {
+        "classification": "governance-control-damage",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Governance-control action can redirect or disable timelock custody even without an immediate asset transfer."
+        ]
       }
     },
     {
@@ -2129,13 +2475,28 @@
         }
       ],
       "governanceAttack": {
-        "isCandidate": false,
+        "isCandidate": true,
         "descriptionMatch": false,
         "exactActionMatch": false,
         "actionShapeMatch": false,
-        "reasons": [],
+        "reasons": [
+          {
+            "kind": "governance-control",
+            "label": "Governance control change",
+            "detail": "Proposal changes governor, timelock, roles, voting parameters, thresholds, or ownership."
+          }
+        ],
         "exactActionFingerprint": "0x70774622f597171e323cb94625546592d54a303d:0:0xa890c9100000000000000000000000000000000000000000000000000000000000000000",
         "actionShapeFingerprint": "0xa890c910:updatetimelock address:0:36"
+      },
+      "exploitImpact": {
+        "classification": "watchlist",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Governance-control action can redirect or disable timelock custody even without an immediate asset transfer."
+        ]
       }
     },
     {
@@ -2235,13 +2596,28 @@
         }
       ],
       "governanceAttack": {
-        "isCandidate": false,
+        "isCandidate": true,
         "descriptionMatch": false,
         "exactActionMatch": false,
         "actionShapeMatch": false,
-        "reasons": [],
+        "reasons": [
+          {
+            "kind": "governance-control",
+            "label": "Governance control change",
+            "detail": "Proposal changes governor, timelock, roles, voting parameters, thresholds, or ownership."
+          }
+        ],
         "exactActionFingerprint": "0xda59e9f7e50e7b856f9d4b12805e5adc1c7a55f4:0:0xa890c9100000000000000000000000000000000000000000000000000000000000000000",
         "actionShapeFingerprint": "0xa890c910:updatetimelock address:0:36"
+      },
+      "exploitImpact": {
+        "classification": "governance-control-damage",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Governance-control action can redirect or disable timelock custody even without an immediate asset transfer."
+        ]
       }
     },
     {
@@ -2355,6 +2731,27 @@
         ],
         "exactActionFingerprint": "0xeacff8a22fa035ad4b8a3fc9c431ae480c0700ec:0:0xa9059cbb000000000000000000000000a88f1f2995858eff73653afc09258ff27f7e858d0000000000000000000000000000000000000000000006bb48c3b0be6c1e1ae6",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0xEacFf8a22fA035aD4B8a3FC9C431Ae480c0700Ec",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0xec28eb6ff7ec6973d86e8da78b67e861a8dfeffb",
+            "recipient": "0xa88f1f2995858eff73653afc09258ff27f7e858d",
+            "rawAmount": "31788983267724651010790",
+            "formattedAmount": "31788.98326772465101079 UNI-V2 (31788983267724651010790 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -2487,6 +2884,38 @@
         ],
         "exactActionFingerprint": "0xae759a14d3b5b5677440df1fcb6e0d30a2454fe7:0:0xa9059cbb00000000000000000000000083c79c6cacfbcee47a05c71b50877095ac8a2d53000000000000000000000000000000000000000000f8277896582678ac1c9a11|0x4200000000000000000000000000000000000006:0:0xa9059cbb00000000000000000000000083c79c6cacfbcee47a05c71b50877095ac8a2d53000000000000000000000000000000000000000000000000ccda3315688d2c87",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xaE759a14d3b5B5677440DF1fcb6E0D30A2454Fe7",
+            "assetSymbol": "a",
+            "assetType": "token",
+            "source": "0xe677e02256d1db433b339b5271cba3073fc239c8",
+            "recipient": "0x83c79c6cacfbcee47a05c71b50877095ac8a2d53",
+            "rawAmount": "300000000000000000001874449",
+            "formattedAmount": "300000000.000000000001874449 a (300000000000000000001874449 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0xe677e02256d1db433b339b5271cba3073fc239c8",
+            "recipient": "0x83c79c6cacfbcee47a05c71b50877095ac8a2d53",
+            "rawAmount": "14761166895701634183",
+            "formattedAmount": "14.761166895701634183 WETH (14761166895701634183 raw)",
+            "actionIndex": 1
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -2600,6 +3029,27 @@
         ],
         "exactActionFingerprint": "0x6472f33948521300a243e5dd50ec260087808aec:0:0xa9059cbb000000000000000000000000baa8bc7157735241ab1b47153d8b686bcbb31218000000000000000000000000000000000000000001ba228e8873327076880000",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x6472F33948521300A243E5dd50Ec260087808aEc",
+            "assetSymbol": "CTU",
+            "assetType": "token",
+            "source": "0xec28eb6ff7ec6973d86e8da78b67e861a8dfeffb",
+            "recipient": "0xbaa8bc7157735241ab1b47153d8b686bcbb31218",
+            "rawAmount": "534508402000000000000000000",
+            "formattedAmount": "534508402 CTU (534508402000000000000000000 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -2699,13 +3149,28 @@
         }
       ],
       "governanceAttack": {
-        "isCandidate": false,
+        "isCandidate": true,
         "descriptionMatch": false,
         "exactActionMatch": false,
         "actionShapeMatch": false,
-        "reasons": [],
+        "reasons": [
+          {
+            "kind": "governance-control",
+            "label": "Governance control change",
+            "detail": "Proposal changes governor, timelock, roles, voting parameters, thresholds, or ownership."
+          }
+        ],
         "exactActionFingerprint": "0xc64c11d50bc4cef3629f067c661d7a13f1c93a55:0:0xa890c9100000000000000000000000000000000000000000000000000000000000000000",
         "actionShapeFingerprint": "0xa890c910:updatetimelock address:0:36"
+      },
+      "exploitImpact": {
+        "classification": "governance-control-damage",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Governance-control action can redirect or disable timelock custody even without an immediate asset transfer."
+        ]
       }
     },
     {
@@ -2819,6 +3284,27 @@
         ],
         "exactActionFingerprint": "0x8752b496b016afc4c01fca3905c9c6239d57686e:0:0xa9059cbb000000000000000000000000b8f86ccf2ba5d5c05d5ab7505163db25bc1dad49000000000000000000000000000000000000000001b6786848d11c350264103e",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x8752B496b016AfC4C01FcA3905C9C6239D57686e",
+            "assetSymbol": "JIJI",
+            "assetType": "token",
+            "source": "0x045124a55709fb2d7b35f7cd0432b8816c634fe2",
+            "recipient": "0xb8f86ccf2ba5d5c05d5ab7505163db25bc1dad49",
+            "rawAmount": "530078116677541656602611774",
+            "formattedAmount": "530078116.677541656602611774 JIJI (530078116677541656602611774 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -2964,6 +3450,49 @@
         "reasons": [],
         "exactActionFingerprint": "0xff188fd8ef90a7aa2e585fa72b3825808fe41a42:0:0xa9059cbb000000000000000000000000404049f9f35b9a8918984bc7d11cad13b44e6302000000000000000000000000000000000000000001b6786848d11c37f9d7dbfa|0x0a74a28fbb0f75bb526578ee00a1cd7bd66d4704:0:0xa9059cbb000000000000000000000000404049f9f35b9a8918984bc7d11cad13b44e63020000000000000000000000000000000000000000000006f13e14b02e98a409e1|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000404049f9f35b9a8918984bc7d11cad13b44e63020000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xff188fd8eF90A7aa2e585FA72B3825808Fe41a42",
+            "assetSymbol": " ℹ",
+            "assetType": "token",
+            "source": "0x39915c2b653f9a27b7f624c2fde55ad6381fbd97",
+            "recipient": "0x404049f9f35b9a8918984bc7d11cad13b44e6302",
+            "rawAmount": "530078116677541669344107514",
+            "formattedAmount": "530078116.677541669344107514 ℹ (530078116677541669344107514 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x0A74a28fBB0F75BB526578ee00A1cd7BD66D4704",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x39915c2b653f9a27b7f624c2fde55ad6381fbd97",
+            "recipient": "0x404049f9f35b9a8918984bc7d11cad13b44e6302",
+            "rawAmount": "32784337613025934838241",
+            "formattedAmount": "32784.337613025934838241 UNI-V2 (32784337613025934838241 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x39915c2b653f9a27b7f624c2fde55ad6381fbd97",
+            "recipient": "0x404049f9f35b9a8918984bc7d11cad13b44e6302",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 2
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -3063,13 +3592,28 @@
         }
       ],
       "governanceAttack": {
-        "isCandidate": false,
+        "isCandidate": true,
         "descriptionMatch": false,
         "exactActionMatch": false,
         "actionShapeMatch": false,
-        "reasons": [],
+        "reasons": [
+          {
+            "kind": "governance-control",
+            "label": "Governance control change",
+            "detail": "Proposal changes governor, timelock, roles, voting parameters, thresholds, or ownership."
+          }
+        ],
         "exactActionFingerprint": "0xc64c11d50bc4cef3629f067c661d7a13f1c93a55:0:0xa890c9100000000000000000000000000000000000000000000000000000000000000000",
         "actionShapeFingerprint": "0xa890c910:updatetimelock address:0:36"
+      },
+      "exploitImpact": {
+        "classification": "watchlist",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Governance-control action can redirect or disable timelock custody even without an immediate asset transfer."
+        ]
       }
     },
     {
@@ -3180,6 +3724,25 @@
         ],
         "exactActionFingerprint": "0x445fd9d7e77efd47a6e25c9e8f920219af6f4adc:0:0xa9059cbb00000000000000000000000064e7f8bfe9255e1a67fa94137b0dcedf21425272000000000000000000000000000000000000000001b6786848d11c350264103e",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x445Fd9D7e77eFD47A6E25c9E8F920219AF6F4Adc",
+            "assetSymbol": "WLR",
+            "assetType": "token",
+            "source": "0x91db4065a33c72477529be98ac72d41a873da6cd",
+            "recipient": "0x64e7f8bfe9255e1a67fa94137b0dcedf21425272",
+            "rawAmount": "530078116677541656602611774",
+            "formattedAmount": "530078116.677541656602611774 WLR (530078116677541656602611774 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -3290,6 +3853,25 @@
         ],
         "exactActionFingerprint": "0x98b597ffb8c199bd0d3651704765426ec51f549c:0:0xa9059cbb00000000000000000000000040d2c62800dae5d029b7b6f24d7c334dd5520f020000000000000000000000000000000000000000016edc8eaa8e32c10e327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x98B597ffB8C199bD0d3651704765426Ec51f549c",
+            "assetSymbol": "WAGWAG",
+            "assetType": "token",
+            "source": "0xd119172fa8e1adc29ffba57e23670a1bfe62fff8",
+            "recipient": "0x40d2c62800dae5d029b7b6f24d7c334dd5520f02",
+            "rawAmount": "443508402332660304534732711",
+            "formattedAmount": "443508402.332660304534732711 WAGWAG (443508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -3400,6 +3982,25 @@
         ],
         "exactActionFingerprint": "0x56bdde4db1adace28188d72a8759487bea04ac00:0:0xa9059cbb000000000000000000000000c1096e63b8c85b49495aa9d5190a10a0007e619d0000000000000000000000000000000000000000018fb0342fcd12b4885374d0",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x56bddE4Db1aDacE28188d72a8759487bea04AC00",
+            "assetSymbol": "CF",
+            "assetType": "token",
+            "source": "0x5fc9d1fdf46c88f947d8a0ff3728d52dcfd67a23",
+            "recipient": "0xc1096e63b8c85b49495aa9d5190a10a0007e619d",
+            "rawAmount": "483193501202343787760940240",
+            "formattedAmount": "483193501.20234378776094024 CF (483193501202343787760940240 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -3510,6 +4111,25 @@
         ],
         "exactActionFingerprint": "0xb529756364a72508cf2ed8d1b2b3b6e7a3e58bc9:0:0xa9059cbb000000000000000000000000319c95b6c6ddaf9000781d4c72c3088a6bbb59240000000000000000000000000000000000000000016edc8eaa8e32c10e327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xb529756364A72508Cf2ED8D1B2B3B6E7A3e58bC9",
+            "assetSymbol": "BRRRR",
+            "assetType": "token",
+            "source": "0x7f20cf342078821297cae01cd361d0154135bee3",
+            "recipient": "0x319c95b6c6ddaf9000781d4c72c3088a6bbb5924",
+            "rawAmount": "443508402332660304534732711",
+            "formattedAmount": "443508402.332660304534732711 BRRRR (443508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -3620,6 +4240,25 @@
         ],
         "exactActionFingerprint": "0x9c9db617d7780c7f07870868064575db95beaccc:0:0xa9059cbb00000000000000000000000014f79aea7dd1ebc63834859e96fb3675c437db1a0000000000000000000000000000000000000000016edc8eaa8e32c10e327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x9C9db617D7780c7F07870868064575Db95BEACCC",
+            "assetSymbol": "SPACEXEXPLORER",
+            "assetType": "token",
+            "source": "0xcb94e233fdfd1d2bed23bf6fab7221df64aa8d9f",
+            "recipient": "0x14f79aea7dd1ebc63834859e96fb3675c437db1a",
+            "rawAmount": "443508402332660304534732711",
+            "formattedAmount": "443508402.332660304534732711 SPACEXEXPLORER (443508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -3730,6 +4369,25 @@
         ],
         "exactActionFingerprint": "0x757aa98414f7c18452f882b97b2fcb17737287f3:0:0xa9059cbb0000000000000000000000006039a341eb087fd1f3ab28434a38298d65fdeefd0000000000000000000000000000000000000000018fb0342fcd12b4885374d0",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x757Aa98414F7C18452f882B97B2Fcb17737287F3",
+            "assetSymbol": "EMOJIPIXELS",
+            "assetType": "token",
+            "source": "0x9f85d066867d06dc6a2845adc7c59848a9a10b5d",
+            "recipient": "0x6039a341eb087fd1f3ab28434a38298d65fdeefd",
+            "rawAmount": "483193501202343787760940240",
+            "formattedAmount": "483193501.20234378776094024 EMOJIPIXELS (483193501202343787760940240 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -3840,6 +4498,25 @@
         ],
         "exactActionFingerprint": "0x7474172f5249d28a0f089641668c26321e012758:0:0xa9059cbb00000000000000000000000032461f638a3862f6eda405e35b1dcb8f0d613cea0000000000000000000000000000000000000000016edc8eaa8e32c10e327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x7474172F5249d28A0F089641668C26321E012758",
+            "assetSymbol": "BUILDING",
+            "assetType": "token",
+            "source": "0x9e18811bce874c2bd3fbca504ab6ff7466d78aab",
+            "recipient": "0x32461f638a3862f6eda405e35b1dcb8f0d613cea",
+            "rawAmount": "443508402332660304534732711",
+            "formattedAmount": "443508402.332660304534732711 BUILDING (443508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -3953,6 +4630,27 @@
         ],
         "exactActionFingerprint": "0x7dbf8ea43c40dc66127bb546a2d619445738af2d:0:0xa9059cbb00000000000000000000000061a73b9efa574e4f344c25ee5fa31448769e7b6e0000000000000000000000000000000000000000018fb0342fcd12b4885374d0",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x7Dbf8Ea43C40Dc66127Bb546a2d619445738aF2D",
+            "assetSymbol": "CRPZ",
+            "assetType": "token",
+            "source": "0x3de6c28ef4bdf169f75fc07d1dc54f5b856af874",
+            "recipient": "0x61a73b9efa574e4f344c25ee5fa31448769e7b6e",
+            "rawAmount": "483193501202343787760940240",
+            "formattedAmount": "483193501.20234378776094024 CRPZ (483193501202343787760940240 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -4066,6 +4764,27 @@
         ],
         "exactActionFingerprint": "0xe3a7766d0361f50a3dd038c967479673b75f8b34:0:0xa9059cbb0000000000000000000000003db27dbff06e7de264a9dbffb736f7994b5509820000000000000000000000000000000000000000003dc8970fc64a02dd48ef14",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xe3A7766d0361f50a3Dd038C967479673B75f8B34",
+            "assetSymbol": "DAU",
+            "assetType": "token",
+            "source": "0xbce2581432346b0f41afca0ceb54823bcbb28388",
+            "recipient": "0x3db27dbff06e7de264a9dbffb736f7994b550982",
+            "rawAmount": "74691734888098770962673428",
+            "formattedAmount": "74691734.888098770962673428 DAU (74691734888098770962673428 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -4179,6 +4898,27 @@
         ],
         "exactActionFingerprint": "0xeffe184fafaea33c2e46defcc18ec30787f01bd0:0:0xa9059cbb000000000000000000000000b72657ca7504e388387c5a88bb7515f8bc759f0c0000000000000000000000000000000000000000016edc8eaa8e32c10e327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xefFE184fafAeA33C2e46DeFcC18EC30787F01bD0",
+            "assetSymbol": "SPACE",
+            "assetType": "token",
+            "source": "0x3b95575200624c8e5cf7bbd03763a603c09fcf8a",
+            "recipient": "0xb72657ca7504e388387c5a88bb7515f8bc759f0c",
+            "rawAmount": "443508402332660304534732711",
+            "formattedAmount": "443508402.332660304534732711 SPACE (443508402332660304534732711 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -4345,6 +5085,49 @@
         ],
         "exactActionFingerprint": "0xf34135985ea36d3f70cfee7e7e33924412c1856f:0:0xa9059cbb000000000000000000000000fc9e6227b9557dba978f740f25d2bfe33a8c9c620000000000000000000000000000000000000000018fb0342fcd12bc9c2550db|0xd1783e00f12aa0ce252b1acaed8e8017be6c1203:0:0xa9059cbb000000000000000000000000d1783e00f12aa0ce252b1acaed8e8017be6c120300000000000000000000000000000000000000000000033f2ce4483f0cb38658|0xd1783e00f12aa0ce252b1acaed8e8017be6c1203:0:0x89afcb44000000000000000000000000fc9e6227b9557dba978f740f25d2bfe33a8c9c62|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000fc9e6227b9557dba978f740f25d2bfe33a8c9c620000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xF34135985Ea36D3f70cFeE7E7E33924412c1856F",
+            "assetSymbol": "RADIO",
+            "assetType": "token",
+            "source": "0x61934ab8a5a9390e0b096699f09325290bd14b2c",
+            "recipient": "0xfc9e6227b9557dba978f740f25d2bfe33a8c9c62",
+            "rawAmount": "483193501202343822453199067",
+            "formattedAmount": "483193501.202343822453199067 RADIO (483193501202343822453199067 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0xD1783E00f12AA0ce252B1aCAED8E8017Be6C1203",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x61934ab8a5a9390e0b096699f09325290bd14b2c",
+            "recipient": "0xd1783e00f12aa0ce252b1acaed8e8017be6c1203",
+            "rawAmount": "15332479115120629483096",
+            "formattedAmount": "15332.479115120629483096 UNI-V2 (15332479115120629483096 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x61934ab8a5a9390e0b096699f09325290bd14b2c",
+            "recipient": "0xfc9e6227b9557dba978f740f25d2bfe33a8c9c62",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -4511,6 +5294,49 @@
         ],
         "exactActionFingerprint": "0xb61a4bb86b53325d3fb1e13a0920c6155c5594d6:0:0xa9059cbb000000000000000000000000ca494d7ef69c7a2f97edd516e527abac4f31fd2e0000000000000000000000000000000000000000018fb0342fcd12ba64b9829a|0xf439f32739d906884e92ff416efae20936f64961:0:0xa9059cbb000000000000000000000000f439f32739d906884e92ff416efae20936f6496100000000000000000000000000000000000000000000033f2ce4483f0cbf6742|0xf439f32739d906884e92ff416efae20936f64961:0:0x89afcb44000000000000000000000000ca494d7ef69c7a2f97edd516e527abac4f31fd2e|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000ca494d7ef69c7a2f97edd516e527abac4f31fd2e0000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xB61A4BB86B53325D3Fb1e13A0920c6155C5594D6",
+            "assetSymbol": "LOTTO",
+            "assetType": "token",
+            "source": "0xf7fbcc27c43fa9e474f549b4f77a95aecfd1e396",
+            "recipient": "0xca494d7ef69c7a2f97edd516e527abac4f31fd2e",
+            "rawAmount": "483193501202343812933452442",
+            "formattedAmount": "483193501.202343812933452442 LOTTO (483193501202343812933452442 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0xf439f32739D906884e92fF416EFAE20936f64961",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0xf7fbcc27c43fa9e474f549b4f77a95aecfd1e396",
+            "recipient": "0xf439f32739d906884e92ff416efae20936f64961",
+            "rawAmount": "15332479115120630261570",
+            "formattedAmount": "15332.47911512063026157 UNI-V2 (15332479115120630261570 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0xf7fbcc27c43fa9e474f549b4f77a95aecfd1e396",
+            "recipient": "0xca494d7ef69c7a2f97edd516e527abac4f31fd2e",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -4677,6 +5503,49 @@
         ],
         "exactActionFingerprint": "0x845fed3d8a075728f11d5c5b89b620c679b6206a:0:0xa9059cbb0000000000000000000000009f9ec78a7f7c72ec850eff87fcfa225df2584e750000000000000000000000000000000000000000018fb0342fcd12bb3bfa17f5|0x59a6a4c1af01e274a2c31b81cb16039aaffa7e83:0:0xa9059cbb00000000000000000000000059a6a4c1af01e274a2c31b81cb16039aaffa7e8300000000000000000000000000000000000000000000033f2ce4483f0cbaaa59|0x59a6a4c1af01e274a2c31b81cb16039aaffa7e83:0:0x89afcb440000000000000000000000009f9ec78a7f7c72ec850eff87fcfa225df2584e75|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000009f9ec78a7f7c72ec850eff87fcfa225df2584e750000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x845FeD3D8A075728F11d5C5b89b620c679B6206a",
+            "assetSymbol": "JSTC",
+            "assetType": "token",
+            "source": "0xf02f5d7d2f4d376ab42500277a3ad946af8b2a2b",
+            "recipient": "0x9f9ec78a7f7c72ec850eff87fcfa225df2584e75",
+            "rawAmount": "483193501202343816544786421",
+            "formattedAmount": "483193501.202343816544786421 JSTC (483193501202343816544786421 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x59A6A4c1Af01E274a2C31B81cb16039AaFFA7e83",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0xf02f5d7d2f4d376ab42500277a3ad946af8b2a2b",
+            "recipient": "0x59a6a4c1af01e274a2c31b81cb16039aaffa7e83",
+            "rawAmount": "15332479115120629951065",
+            "formattedAmount": "15332.479115120629951065 UNI-V2 (15332479115120629951065 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0xf02f5d7d2f4d376ab42500277a3ad946af8b2a2b",
+            "recipient": "0x9f9ec78a7f7c72ec850eff87fcfa225df2584e75",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -4843,6 +5712,49 @@
         ],
         "exactActionFingerprint": "0xcae50ee32d7646a703d090609d158d0f22b642fa:0:0xa9059cbb0000000000000000000000001eeb917f799afbefbe0ace792ae236debb39a5b60000000000000000000000000000000000000000018fb0342fcd12bc60e850ab|0xa0c37a6d550e1750132543a9d39b3e2954cdaf97:0:0xa9059cbb000000000000000000000000a0c37a6d550e1750132543a9d39b3e2954cdaf9700000000000000000000000000000000000000000000033f2ce4483f0cb4adaa|0xa0c37a6d550e1750132543a9d39b3e2954cdaf97:0:0x89afcb440000000000000000000000001eeb917f799afbefbe0ace792ae236debb39a5b6|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000001eeb917f799afbefbe0ace792ae236debb39a5b60000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xcAe50Ee32D7646A703d090609D158D0F22b642FA",
+            "assetSymbol": "COINIT",
+            "assetType": "token",
+            "source": "0x207dbb191349a4209d0e6894d25a3fc29f51d175",
+            "recipient": "0x1eeb917f799afbefbe0ace792ae236debb39a5b6",
+            "rawAmount": "483193501202343821459345579",
+            "formattedAmount": "483193501.202343821459345579 COINIT (483193501202343821459345579 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0xa0c37a6d550E1750132543a9D39b3E2954cdAF97",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x207dbb191349a4209d0e6894d25a3fc29f51d175",
+            "recipient": "0xa0c37a6d550e1750132543a9d39b3e2954cdaf97",
+            "rawAmount": "15332479115120629558698",
+            "formattedAmount": "15332.479115120629558698 UNI-V2 (15332479115120629558698 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x207dbb191349a4209d0e6894d25a3fc29f51d175",
+            "recipient": "0x1eeb917f799afbefbe0ace792ae236debb39a5b6",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -5009,6 +5921,49 @@
         ],
         "exactActionFingerprint": "0xb6a8b86de2ab608af03dc433ed78a5f21074d155:0:0xa9059cbb0000000000000000000000001a361e9ea247295a46d557d599f61acf52fc09730000000000000000000000000000000000000000018fb0342fcd12ba89e2adee|0x3af8829652a234224a7b40a93f05abe5ad19b687:0:0xa9059cbb0000000000000000000000003af8829652a234224a7b40a93f05abe5ad19b68700000000000000000000000000000000000000000000033f2ce4483f0cbe8cec|0x3af8829652a234224a7b40a93f05abe5ad19b687:0:0x89afcb440000000000000000000000001a361e9ea247295a46d557d599f61acf52fc0973|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000001a361e9ea247295a46d557d599f61acf52fc09730000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xB6a8b86De2AB608AF03dC433ED78a5f21074d155",
+            "assetSymbol": "MODU",
+            "assetType": "token",
+            "source": "0xb63a4922fdfe2faa2871d74aa36c00a5dfbca990",
+            "recipient": "0x1a361e9ea247295a46d557d599f61acf52fc0973",
+            "rawAmount": "483193501202343813556907502",
+            "formattedAmount": "483193501.202343813556907502 MODU (483193501202343813556907502 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x3aF8829652A234224A7b40a93f05ABE5aD19b687",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0xb63a4922fdfe2faa2871d74aa36c00a5dfbca990",
+            "recipient": "0x3af8829652a234224a7b40a93f05abe5ad19b687",
+            "rawAmount": "15332479115120630205676",
+            "formattedAmount": "15332.479115120630205676 UNI-V2 (15332479115120630205676 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0xb63a4922fdfe2faa2871d74aa36c00a5dfbca990",
+            "recipient": "0x1a361e9ea247295a46d557d599f61acf52fc0973",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -5119,6 +6074,25 @@
         ],
         "exactActionFingerprint": "0x3a79027d5f16196d20fa38a337706fe4286afd05:0:0xa9059cbb0000000000000000000000006c852f443a96832c458f3bd7bf39516a9cdb572c00000000000000000000000000000000000000000100047c609a8f41fb1e6365",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x3A79027d5F16196D20fa38A337706fe4286aFd05",
+            "assetSymbol": "BP",
+            "assetType": "token",
+            "source": "0xfddf0acf073d2dfbb801504bd29777c2df7ec62f",
+            "recipient": "0x6c852f443a96832c458f3bd7bf39516a9cdb572c",
+            "rawAmount": "309506193644575374893278053",
+            "formattedAmount": "309506193.644575374893278053 BP (309506193644575374893278053 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -5248,6 +6222,36 @@
         ],
         "exactActionFingerprint": "0x979a364c1b35e80677f303efee055b221ad1936a:0:0xa9059cbb000000000000000000000000dc479dedb2c5b5011f3d23f5de1e9c0acf0fb78f000000000000000000000000000000000000000000f8277896582678ac00033f|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000dc479dedb2c5b5011f3d23f5de1e9c0acf0fb78f00000000000000000000000000000000000000000000000008a7bd146eccf526",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x979a364C1B35e80677f303efeE055b221ad1936A",
+            "assetSymbol": "CEASE",
+            "assetType": "token",
+            "source": "0x5c4e049b534c1d12f1236ce7c0a85816881095f6",
+            "recipient": "0xdc479dedb2c5b5011f3d23f5de1e9c0acf0fb78f",
+            "rawAmount": "300000000000000000000000831",
+            "formattedAmount": "300000000.000000000000000831 CEASE (300000000000000000000000831 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x5c4e049b534c1d12f1236ce7c0a85816881095f6",
+            "recipient": "0xdc479dedb2c5b5011f3d23f5de1e9c0acf0fb78f",
+            "rawAmount": "623674968870024486",
+            "formattedAmount": "0.623674968870024486 WETH (623674968870024486 raw)",
+            "actionIndex": 1
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -5358,6 +6362,25 @@
         ],
         "exactActionFingerprint": "0x87b2050fae7306d4144031c417e11e937bbaf48e:0:0xa9059cbb000000000000000000000000f99e2224971d2b136a683720343797c123cc5242000000000000000000000000000000000000000000c28a558f3c2e4cfd14540c",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x87B2050FAe7306D4144031c417E11e937BbaF48e",
+            "assetSymbol": "HUM",
+            "assetType": "token",
+            "source": "0x84cc1bd993d7778d22bfa921b7d442717fa7879a",
+            "recipient": "0xf99e2224971d2b136a683720343797c123cc5242",
+            "rawAmount": "235184873874295690469069836",
+            "formattedAmount": "235184873.874295690469069836 HUM (235184873874295690469069836 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -5487,6 +6510,36 @@
         ],
         "exactActionFingerprint": "0xb52348ef7459a72a1cc32327961be6ad492e8963:0:0xa9059cbb0000000000000000000000009c42c45f5f72419f4d1576b01f3ac22b4953a2d3000000000000000000000000000000000000000000f8277896582678ac000ab0|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000009c42c45f5f72419f4d1576b01f3ac22b4953a2d300000000000000000000000000000000000000000000000009b5cebd09444f46",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xb52348EF7459A72a1cc32327961bE6ad492e8963",
+            "assetSymbol": "AISG",
+            "assetType": "token",
+            "source": "0x48cc15b9e4ae0d7135436f8745f081974a9fe6da",
+            "recipient": "0x9c42c45f5f72419f4d1576b01f3ac22b4953a2d3",
+            "rawAmount": "300000000000000000000002736",
+            "formattedAmount": "300000000.000000000000002736 AISG (300000000000000000000002736 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x48cc15b9e4ae0d7135436f8745f081974a9fe6da",
+            "recipient": "0x9c42c45f5f72419f4d1576b01f3ac22b4953a2d3",
+            "rawAmount": "699692628425592646",
+            "formattedAmount": "0.699692628425592646 WETH (699692628425592646 raw)",
+            "actionIndex": 1
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -5597,6 +6650,25 @@
         ],
         "exactActionFingerprint": "0x76fe13d83fe885289447435241d341bbe31ac529:0:0xa9059cbb00000000000000000000000048c45deb9c3f0f51a06fcfc2ae02ea4dd76aedd300000000000000000000000000000000000000000059910d0afb0f7ef6cd3164",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x76fE13d83FE885289447435241d341bbe31AC529",
+            "assetSymbol": "PLAY",
+            "assetType": "token",
+            "source": "0x2b35b8770752aeb906a26ccc15dde45b737443f9",
+            "recipient": "0x48c45deb9c3f0f51a06fcfc2ae02ea4dd76aedd3",
+            "rawAmount": "108279381684634250843599204",
+            "formattedAmount": "108279381.684634250843599204 PLAY (108279381684634250843599204 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -5707,6 +6779,25 @@
         ],
         "exactActionFingerprint": "0x7255ecf1020a95fed5323dd4feb23a54ab1aa7d1:0:0xa9059cbb000000000000000000000000d18228272836d4733cfd424ab54c33a099910aac0000000000000000000000000000000000000000006f833a0bd842cae6abaef2",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x7255EcF1020a95fEd5323dd4fEb23a54Ab1Aa7D1",
+            "assetSymbol": "VIBE",
+            "assetType": "token",
+            "source": "0x1244525cef00c16fd97b3df3a38c8078a0f28e8d",
+            "recipient": "0xd18228272836d4733cfd424ab54c33a099910aac",
+            "rawAmount": "134810466751141605676920562",
+            "formattedAmount": "134810466.751141605676920562 VIBE (134810466751141605676920562 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -5873,6 +6964,49 @@
         ],
         "exactActionFingerprint": "0xc6ba6c929a1cc27592eccfd8abdb7f8d892d8d6f:0:0xa9059cbb0000000000000000000000005f3b5a5bac4653de481e1b64eccfdd32d7f28342000000000000000000000000000000000000000001154e00ec5bece1438ff134|0x530b259ad0e622b3620abffa87962f0739cb2663:0:0xa9059cbb000000000000000000000000530b259ad0e622b3620abffa87962f0739cb2663000000000000000000000000000000000000000000000a55cf2416a6f56254ff|0x530b259ad0e622b3620abffa87962f0739cb2663:0:0x89afcb440000000000000000000000005f3b5a5bac4653de481e1b64eccfdd32d7f28342|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000005f3b5a5bac4653de481e1b64eccfdd32d7f283420000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xc6BA6C929A1CC27592EcCfd8ABDB7F8d892D8D6f",
+            "assetSymbol": "TRIG",
+            "assetType": "token",
+            "source": "0x89cddcbd40cb2d2e102a908a84dcfc6480f8d628",
+            "recipient": "0x5f3b5a5bac4653de481e1b64eccfdd32d7f28342",
+            "rawAmount": "335240813650382981797245236",
+            "formattedAmount": "335240813.650382981797245236 TRIG (335240813650382981797245236 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x530b259aD0E622B3620abFfA87962f0739Cb2663",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x89cddcbd40cb2d2e102a908a84dcfc6480f8d628",
+            "recipient": "0x530b259ad0e622b3620abffa87962f0739cb2663",
+            "rawAmount": "48806564154933113935103",
+            "formattedAmount": "48806.564154933113935103 UNI-V2 (48806564154933113935103 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x89cddcbd40cb2d2e102a908a84dcfc6480f8d628",
+            "recipient": "0x5f3b5a5bac4653de481e1b64eccfdd32d7f28342",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -6039,6 +7173,49 @@
         ],
         "exactActionFingerprint": "0x5af2fc46eaf49dce28e7b2fc6f6d7c13412cf52b:0:0xa9059cbb0000000000000000000000002399fa4f7c2ce5f86297424b7075dcef08ffb5f2000000000000000000000000000000000000000000f93a9b1b807192a69aa743|0x19b046ee58911f44ad88207463f47b66691669b5:0:0xa9059cbb00000000000000000000000019b046ee58911f44ad88207463f47b66691669b5000000000000000000000000000000000000000000000a9edf3b929929fdec6d|0x19b046ee58911f44ad88207463f47b66691669b5:0:0x89afcb440000000000000000000000002399fa4f7c2ce5f86297424b7075dcef08ffb5f2|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000002399fa4f7c2ce5f86297424b7075dcef08ffb5f20000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x5aF2fc46eaf49dCE28e7B2FC6F6D7c13412cf52b",
+            "assetSymbol": "AICHKI",
+            "assetType": "token",
+            "source": "0x35630b660f5f94b9425ff7f42fdaed982f9de1e3",
+            "recipient": "0x2399fa4f7c2ce5f86297424b7075dcef08ffb5f2",
+            "rawAmount": "301299287567089239622068035",
+            "formattedAmount": "301299287.567089239622068035 AICHKI (301299287567089239622068035 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x19b046ee58911F44ad88207463F47B66691669B5",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x35630b660f5f94b9425ff7f42fdaed982f9de1e3",
+            "recipient": "0x19b046ee58911f44ad88207463f47b66691669b5",
+            "rawAmount": "50154336004023177309293",
+            "formattedAmount": "50154.336004023177309293 UNI-V2 (50154336004023177309293 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x35630b660f5f94b9425ff7f42fdaed982f9de1e3",
+            "recipient": "0x2399fa4f7c2ce5f86297424b7075dcef08ffb5f2",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -6205,6 +7382,49 @@
         ],
         "exactActionFingerprint": "0x8ddefa783d0130683be2e017cc0a18e0eb602738:0:0xa9059cbb000000000000000000000000f90d00952d163d34d9a2b1178cef2b2ab5034c1d00000000000000000000000000000000000000000113c1775aa2e582b682283e|0xd0450fa4011b2f98ac7f86174c6496243f32626f:0:0xa9059cbb000000000000000000000000d0450fa4011b2f98ac7f86174c6496243f32626f000000000000000000000000000000000000000000000a471d0b972dc84d6004|0xd0450fa4011b2f98ac7f86174c6496243f32626f:0:0x89afcb44000000000000000000000000f90d00952d163d34d9a2b1178cef2b2ab5034c1d|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000f90d00952d163d34d9a2b1178cef2b2ab5034c1d0000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x8dDEFA783D0130683BE2E017cc0A18E0Eb602738",
+            "assetSymbol": "L0NG",
+            "assetType": "token",
+            "source": "0x0641a33499a6de9c99a3b7e2abcb92ebfb1c1306",
+            "recipient": "0xf90d00952d163d34d9a2b1178cef2b2ab5034c1d",
+            "rawAmount": "333368218818796395218217022",
+            "formattedAmount": "333368218.818796395218217022 L0NG (333368218818796395218217022 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0xD0450Fa4011B2f98AC7f86174c6496243f32626F",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x0641a33499a6de9c99a3b7e2abcb92ebfb1c1306",
+            "recipient": "0xd0450fa4011b2f98ac7f86174c6496243f32626f",
+            "rawAmount": "48535476590604563865604",
+            "formattedAmount": "48535.476590604563865604 UNI-V2 (48535476590604563865604 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x0641a33499a6de9c99a3b7e2abcb92ebfb1c1306",
+            "recipient": "0xf90d00952d163d34d9a2b1178cef2b2ab5034c1d",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -6371,6 +7591,49 @@
         ],
         "exactActionFingerprint": "0x3bc3d77373ff457edf4e465712a37ac1cdc3d99d:0:0xa9059cbb000000000000000000000000e3946d5533d283d1b4169ed98d821a87542f5cd60000000000000000000000000000000000000000011b2a2d3c34cbb3048aace2|0x1c6ef5a3ecb9b136c57b9be3841a7db98d551280:0:0xa9059cbb0000000000000000000000001c6ef5a3ecb9b136c57b9be3841a7db98d551280000000000000000000000000000000000000000000000a32cc064786dc50337b|0x1c6ef5a3ecb9b136c57b9be3841a7db98d551280:0:0x89afcb44000000000000000000000000e3946d5533d283d1b4169ed98d821a87542f5cd6|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000e3946d5533d283d1b4169ed98d821a87542f5cd60000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x3Bc3d77373Ff457eDf4E465712a37aC1cDc3D99d",
+            "assetSymbol": "HIGH",
+            "assetType": "token",
+            "source": "0x3a1900d0970e4f5bc6ec716f142491df3f743ea5",
+            "recipient": "0xe3946d5533d283d1b4169ed98d821a87542f5cd6",
+            "rawAmount": "342325180785020209271057634",
+            "formattedAmount": "342325180.785020209271057634 HIGH (342325180785020209271057634 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x1C6eF5a3ECb9B136C57b9BE3841a7DB98D551280",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x3a1900d0970e4f5bc6ec716f142491df3f743ea5",
+            "recipient": "0x1c6ef5a3ecb9b136c57b9be3841a7db98d551280",
+            "rawAmount": "48160703549060074713979",
+            "formattedAmount": "48160.703549060074713979 UNI-V2 (48160703549060074713979 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x3a1900d0970e4f5bc6ec716f142491df3f743ea5",
+            "recipient": "0xe3946d5533d283d1b4169ed98d821a87542f5cd6",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -6537,6 +7800,49 @@
         ],
         "exactActionFingerprint": "0xd705b18dc0e3020e105b681db5814bd20dbec929:0:0xa9059cbb000000000000000000000000ab9a35b69bc265e12ac4041e626973100ab7301d0000000000000000000000000000000000000000011f990df6be3d36d5694804|0x9151cadc95de6dce1cf66b69cc65891a7a814bb8:0:0xa9059cbb0000000000000000000000009151cadc95de6dce1cf66b69cc65891a7a814bb8000000000000000000000000000000000000000000000a1a8bae62ef2bdfa627|0x9151cadc95de6dce1cf66b69cc65891a7a814bb8:0:0x89afcb44000000000000000000000000ab9a35b69bc265e12ac4041e626973100ab7301d|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000ab9a35b69bc265e12ac4041e626973100ab7301d0000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xd705B18Dc0E3020e105b681Db5814Bd20dBEc929",
+            "assetSymbol": "SHORT",
+            "assetType": "token",
+            "source": "0x20a6960bc51ed8843fbc0e2ad48c58f0d59143f5",
+            "recipient": "0xab9a35b69bc265e12ac4041e626973100ab7301d",
+            "rawAmount": "347684489888666271705810948",
+            "formattedAmount": "347684489.888666271705810948 SHORT (347684489888666271705810948 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x9151CADC95de6dCE1CF66B69CC65891A7a814Bb8",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x20a6960bc51ed8843fbc0e2ad48c58f0d59143f5",
+            "recipient": "0x9151cadc95de6dce1cf66b69cc65891a7a814bb8",
+            "rawAmount": "47713345265609492899367",
+            "formattedAmount": "47713.345265609492899367 UNI-V2 (47713345265609492899367 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x20a6960bc51ed8843fbc0e2ad48c58f0d59143f5",
+            "recipient": "0xab9a35b69bc265e12ac4041e626973100ab7301d",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -6703,6 +8009,49 @@
         ],
         "exactActionFingerprint": "0xf6c734187c0902654bfdcfa8368d402118110fa0:0:0xa9059cbb000000000000000000000000d4e3713c4fd0f6d52c47a1aca104e3c2f3bc94150000000000000000000000000000000000000000011d94e53fea324086a587c0|0xb0d262d8c674f8f3041975f4498fe58c7d1997a9:0:0xa9059cbb000000000000000000000000b0d262d8c674f8f3041975f4498fe58c7d1997a9000000000000000000000000000000000000000000000a22c15550eda84c9010|0xb0d262d8c674f8f3041975f4498fe58c7d1997a9:0:0x89afcb44000000000000000000000000d4e3713c4fd0f6d52c47a1aca104e3c2f3bc9415|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000d4e3713c4fd0f6d52c47a1aca104e3c2f3bc94150000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xf6C734187c0902654bFDcFA8368D402118110fA0",
+            "assetSymbol": "FIRST",
+            "assetType": "token",
+            "source": "0x27aa767f43622c53586fb74d46dff1ee788adb7d",
+            "recipient": "0xd4e3713c4fd0f6d52c47a1aca104e3c2f3bc9415",
+            "rawAmount": "345246997739575723428251584",
+            "formattedAmount": "345246997.739575723428251584 FIRST (345246997739575723428251584 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0xb0D262d8C674F8F3041975f4498fe58C7D1997A9",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x27aa767f43622c53586fb74d46dff1ee788adb7d",
+            "recipient": "0xb0d262d8c674f8f3041975f4498fe58c7d1997a9",
+            "rawAmount": "47864785257206578450448",
+            "formattedAmount": "47864.785257206578450448 UNI-V2 (47864785257206578450448 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x27aa767f43622c53586fb74d46dff1ee788adb7d",
+            "recipient": "0xd4e3713c4fd0f6d52c47a1aca104e3c2f3bc9415",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -6869,6 +8218,49 @@
         ],
         "exactActionFingerprint": "0x9273c3b8e8e7071835f366f02aed0d25c3540c17:0:0xa9059cbb000000000000000000000000a852d88cf2d8b6e732bfb19720ce468e709c1d0c0000000000000000000000000000000000000000012089b159bf5517b7f74f85|0x0e0dfce0506e26a4178910e4a345263f1fb9ed48:0:0xa9059cbb0000000000000000000000000e0dfce0506e26a4178910e4a345263f1fb9ed48000000000000000000000000000000000000000000000a0ac229ec420645a194|0x0e0dfce0506e26a4178910e4a345263f1fb9ed48:0:0x89afcb44000000000000000000000000a852d88cf2d8b6e732bfb19720ce468e709c1d0c|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000a852d88cf2d8b6e732bfb19720ce468e709c1d0c0000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x9273C3B8e8E7071835f366F02aED0d25C3540c17",
+            "assetSymbol": "BOI",
+            "assetType": "token",
+            "source": "0x10775d7238c5a80aa17e656025463edb770d8eb7",
+            "recipient": "0xa852d88cf2d8b6e732bfb19720ce468e709c1d0c",
+            "rawAmount": "348820871797848540586659717",
+            "formattedAmount": "348820871.797848540586659717 BOI (348820871797848540586659717 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x0E0DFCe0506E26A4178910e4A345263F1Fb9Ed48",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x10775d7238c5a80aa17e656025463edb770d8eb7",
+            "recipient": "0x0e0dfce0506e26a4178910e4a345263f1fb9ed48",
+            "rawAmount": "47422123242919268032916",
+            "formattedAmount": "47422.123242919268032916 UNI-V2 (47422123242919268032916 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x10775d7238c5a80aa17e656025463edb770d8eb7",
+            "recipient": "0xa852d88cf2d8b6e732bfb19720ce468e709c1d0c",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -7035,6 +8427,49 @@
         ],
         "exactActionFingerprint": "0xec54ff32f5e2e0136849227f19cabee513bd755f:0:0xa9059cbb000000000000000000000000e5c1f9f870ffb04287895d52c4a97c9db941f77900000000000000000000000000000000000000000122a31e87f450a9a7148430|0x4c9498a3f36709ee57b1b7c4b440d8481a1b9f79:0:0xa9059cbb0000000000000000000000004c9498a3f36709ee57b1b7c4b440d8481a1b9f79000000000000000000000000000000000000000000000a047d55ed932516c980|0x4c9498a3f36709ee57b1b7c4b440d8481a1b9f79:0:0x89afcb44000000000000000000000000e5c1f9f870ffb04287895d52c4a97c9db941f779|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000e5c1f9f870ffb04287895d52c4a97c9db941f7790000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xeC54FF32f5E2e0136849227f19cAbEE513Bd755F",
+            "assetSymbol": "KAIKU",
+            "assetType": "token",
+            "source": "0x8234d4556c5fb900fef93c19cc03e8ff531229b2",
+            "recipient": "0xe5c1f9f870ffb04287895d52c4a97c9db941f779",
+            "rawAmount": "351358796623816203141678128",
+            "formattedAmount": "351358796.623816203141678128 KAIKU (351358796623816203141678128 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x4C9498a3f36709ee57B1b7C4B440d8481A1b9f79",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x8234d4556c5fb900fef93c19cc03e8ff531229b2",
+            "recipient": "0x4c9498a3f36709ee57b1b7c4b440d8481a1b9f79",
+            "rawAmount": "47306483190835289966976",
+            "formattedAmount": "47306.483190835289966976 UNI-V2 (47306483190835289966976 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x8234d4556c5fb900fef93c19cc03e8ff531229b2",
+            "recipient": "0xe5c1f9f870ffb04287895d52c4a97c9db941f779",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -7201,6 +8636,49 @@
         ],
         "exactActionFingerprint": "0x2f920a96217780705ec4d71ca3d670fa94ea0b51:0:0xa9059cbb0000000000000000000000007d20cc94cb96f3d6710daf7cec8aa401c50c34430000000000000000000000000000000000000000011c414010fab924c9865864|0x11a8f83e19c411b51a4ad8b7ef46691708d9252b:0:0xa9059cbb00000000000000000000000011a8f83e19c411b51a4ad8b7ef46691708d9252b000000000000000000000000000000000000000000000a29536bf1d14c32ac79|0x11a8f83e19c411b51a4ad8b7ef46691708d9252b:0:0x89afcb440000000000000000000000007d20cc94cb96f3d6710daf7cec8aa401c50c3443|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000007d20cc94cb96f3d6710daf7cec8aa401c50c34430000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0x89afcb44:burn address:0:36|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x2F920a96217780705eC4d71ca3d670fA94eA0B51",
+            "assetSymbol": "LONG",
+            "assetType": "token",
+            "source": "0x3a70a90519e78a031b40a9337799082417d33d3f",
+            "recipient": "0x7d20cc94cb96f3d6710daf7cec8aa401c50c3443",
+            "rawAmount": "343643068407055746402244708",
+            "formattedAmount": "343643068.407055746402244708 LONG (343643068407055746402244708 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x11a8F83E19c411b51a4Ad8B7EF46691708D9252B",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x3a70a90519e78a031b40a9337799082417d33d3f",
+            "recipient": "0x11a8f83e19c411b51a4ad8b7ef46691708d9252b",
+            "rawAmount": "47985992499727428660345",
+            "formattedAmount": "47985.992499727428660345 UNI-V2 (47985992499727428660345 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x3a70a90519e78a031b40a9337799082417d33d3f",
+            "recipient": "0x7d20cc94cb96f3d6710daf7cec8aa401c50c3443",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 3
+          }
+        ],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -7311,6 +8789,25 @@
         ],
         "exactActionFingerprint": "0x340a79f07b1c3541f9e961b3c5ecc589cec44c92:0:0xa9059cbb000000000000000000000000d07b02afaa9d789ea39a1687c84a67f1041abf51000000000000000000000000000000000000000002269bf09cb4f753d7030c96",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x340A79F07B1C3541F9e961b3c5eCC589CEC44C92",
+            "assetSymbol": "GOLDI",
+            "assetType": "token",
+            "source": "0x5eb15e70c68572e517873409dfe5c0b1ae8f8823",
+            "recipient": "0xd07b02afaa9d789ea39a1687c84a67f1041abf51",
+            "rawAmount": "665645606103390636575231126",
+            "formattedAmount": "665645606.103390636575231126 GOLDI (665645606103390636575231126 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -7421,6 +8918,25 @@
         ],
         "exactActionFingerprint": "0x66641e5919d4296f7c396fa3205428f9ce8d1b1d:0:0xa9059cbb0000000000000000000000007ca8f20e55caeeeef0aa4c7414db95092e45346f000000000000000000000000000000000000000001a510cd8e24b9b86fb7739e",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "at-risk-open-proposal",
+        "stolen": [],
+        "atRisk": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x66641e5919D4296F7c396fA3205428F9cE8d1B1D",
+            "assetSymbol": "FLOPS",
+            "assetType": "token",
+            "source": "0x4365850e14aea1d620cfc615090109102d5140d1",
+            "recipient": "0x7ca8f20e55caeeeef0aa4c7414db95092e45346f",
+            "rawAmount": "509037119746535561679565726",
+            "formattedAmount": "509037119.746535561679565726 FLOPS (509037119746535561679565726 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -7534,6 +9050,13 @@
         ],
         "exactActionFingerprint": "0x7dbf8ea43c40dc66127bb546a2d619445738af2d:0:0xa9059cbb0000000000000000000000005b33c6b7acbbaaa51400468162c09f7bd83394250000000000000000000000000000000000000000018fb0342fcd12b4885374d0",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "watchlist",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -7647,6 +9170,13 @@
         ],
         "exactActionFingerprint": "0xeffe184fafaea33c2e46defcc18ec30787f01bd0:0:0xa9059cbb000000000000000000000000b8a087afb7c96d4c94888254878998f06961948e0000000000000000000000000000000000000000016edc8eaa8e32c10e327fa7",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "watchlist",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -7760,6 +9290,13 @@
         ],
         "exactActionFingerprint": "0xe3a7766d0361f50a3dd038c967479673b75f8b34:0:0xa9059cbb0000000000000000000000005dd3220e18248147158b4a0c3148f2098d9189020000000000000000000000000000000000000000003dc8970fc64a02dd48ef14",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "watchlist",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": []
       }
     },
     {
@@ -7873,6 +9410,38 @@
         ],
         "exactActionFingerprint": "0x0df07624056b18e2664761cb26247a12926d2258:0:0xa9059cbb000000000000000000000000ca24692b0a6491be12540a6de3478b0517ef64f400000000000000000000000000000000000000000121836204bc2ce21e000000",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x0df07624056b18e2664761cb26247a12926d2258",
+            "assetSymbol": "c",
+            "assetType": "token",
+            "source": "0x731fb22cc84e932d55c0556614b761ab5bf7d2d4",
+            "recipient": "0xca24692b0a6491be12540a6de3478b0517ef64f4",
+            "rawAmount": "350000000000000000000000000",
+            "formattedAmount": "350000000 c (350000000000000000000000000 raw)",
+            "actionIndex": 0
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [
+          {
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "rawAmount": "3814901531119064624",
+            "formattedAmount": "3.814901531119064624 WETH",
+            "from": "0xCa24692b0A6491bE12540a6De3478b0517EF64F4",
+            "to": "0x8A7EE22b757a986Cd9aDe1e7e2a37E7a0850A1cd",
+            "venue": "0x49D42560E3751ceADF49689E53222DcB5058bD3e",
+            "txHash": "0x1b1a614f0a916117d01a249d9873eafc89f90256586a9e3349bbfb597b250029"
+          }
+        ],
+        "notes": [
+          "Confirmed c transfer-and-sale fixture from governance exploit analysis doc."
+        ]
       }
     },
     {
@@ -8018,6 +9587,49 @@
         "reasons": [],
         "exactActionFingerprint": "0x0699de71083f1a7315f28fee2e34fd64e3d1c963:0:0xa9059cbb000000000000000000000000b88cc4d799f056062472eda775096a5b544d426e000000000000000000000000000000000000000002234b786e674f8cfe2030c6|0xb948985d1a8814f0ea5757ec03dd50425e84b540:0:0xa9059cbb000000000000000000000000b88cc4d799f056062472eda775096a5b544d426e0000000000000000000000000000000000000000000004ea8216d2d1c5aadec3|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000b88cc4d799f056062472eda775096a5b544d426e0000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x0699de71083f1A7315F28fEe2E34FD64E3d1c963",
+            "assetSymbol": "DAU",
+            "assetType": "token",
+            "source": "0xe103a6f05c32bf0514e95c754ca5d36b49c747de",
+            "recipient": "0xb88cc4d799f056062472eda775096a5b544d426e",
+            "rawAmount": "661638822380120960852308166",
+            "formattedAmount": "661638822.380120960852308166 DAU (661638822380120960852308166 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0xB948985d1A8814F0EA5757Ec03dd50425e84B540",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0xe103a6f05c32bf0514e95c754ca5d36b49c747de",
+            "recipient": "0xb88cc4d799f056062472eda775096a5b544d426e",
+            "rawAmount": "23215377956199440506563",
+            "formattedAmount": "23215.377956199440506563 UNI-V2 (23215377956199440506563 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0xe103a6f05c32bf0514e95c754ca5d36b49c747de",
+            "recipient": "0xb88cc4d799f056062472eda775096a5b544d426e",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 2
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -8163,6 +9775,15 @@
         "reasons": [],
         "exactActionFingerprint": "0x0699de71083f1a7315f28fee2e34fd64e3d1c963:0:0xa9059cbb000000000000000000000000b88cc4d799f056062472eda775096a5b544d426e000000000000000000000000000000000000000002234b786e674f8cfe2030c6|0xb948985d1a8814f0ea5757ec03dd50425e84b540:0:0xa9059cbb000000000000000000000000b88cc4d799f056062472eda775096a5b544d426e0000000000000000000000000000000000000000000004ea8216d2d1c5aadec3|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000b88cc4d799f056062472eda775096a5b544d426e0000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "none",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -8308,6 +9929,49 @@
         "reasons": [],
         "exactActionFingerprint": "0xedc0156958d0c9c22f4d66691c39a9dbd9c321fe:0:0xa9059cbb00000000000000000000000094606f3ff7907418c0d7bf7d92fb16db3b4364f500000000000000000000000000000000000000000155156e17df8d68d8e07b3f|0x7f16233ec892084828b783218eefaa4fd84a4eae:0:0xa9059cbb00000000000000000000000094606f3ff7907418c0d7bf7d92fb16db3b4364f500000000000000000000000000000000000000000000053cdbc033c877987ba6|0x4200000000000000000000000000000000000006:0:0xa9059cbb00000000000000000000000094606f3ff7907418c0d7bf7d92fb16db3b4364f50000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xedC0156958d0c9C22F4D66691c39a9DbD9c321FE",
+            "assetSymbol": "COOKED",
+            "assetType": "token",
+            "source": "0xb2ecd979afcac82387c4a570fe5a0f0517525e5b",
+            "recipient": "0x94606f3ff7907418c0d7bf7d92fb16db3b4364f5",
+            "rawAmount": "412344905046825983308495679",
+            "formattedAmount": "412344905.046825983308495679 COOKED (412344905046825983308495679 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x7F16233EC892084828b783218eEFAA4fd84a4eaE",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0xb2ecd979afcac82387c4a570fe5a0f0517525e5b",
+            "recipient": "0x94606f3ff7907418c0d7bf7d92fb16db3b4364f5",
+            "rawAmount": "24734471771996726786982",
+            "formattedAmount": "24734.471771996726786982 UNI-V2 (24734471771996726786982 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0xb2ecd979afcac82387c4a570fe5a0f0517525e5b",
+            "recipient": "0x94606f3ff7907418c0d7bf7d92fb16db3b4364f5",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 2
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -8453,6 +10117,49 @@
         "reasons": [],
         "exactActionFingerprint": "0xa3827a2b522124dfd9b97c5a6abb1b9336da6748:0:0xa9059cbb000000000000000000000000cc1a902199de200cf5091f8f77cf83a2dccb05430000000000000000000000000000000000000000016edc8eaa8e32c657b48c46|0x9162212948620314767632d4051561ccec117d2b:0:0xa9059cbb000000000000000000000000cc1a902199de200cf5091f8f77cf83a2dccb05430000000000000000000000000000000000000000000006bb48c3b0be6c26e631|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000cc1a902199de200cf5091f8f77cf83a2dccb05430000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0xa3827A2B522124dFD9B97c5A6ABb1b9336dA6748",
+            "assetSymbol": "CHESS",
+            "assetType": "token",
+            "source": "0x82b725149635ace735ce9c00dd9cac68b71c4e56",
+            "recipient": "0xcc1a902199de200cf5091f8f77cf83a2dccb0543",
+            "rawAmount": "443508402332660327242828870",
+            "formattedAmount": "443508402.33266032724282887 CHESS (443508402332660327242828870 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x9162212948620314767632d4051561cceC117d2b",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x82b725149635ace735ce9c00dd9cac68b71c4e56",
+            "recipient": "0xcc1a902199de200cf5091f8f77cf83a2dccb0543",
+            "rawAmount": "31788983267724651587121",
+            "formattedAmount": "31788.983267724651587121 UNI-V2 (31788983267724651587121 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x82b725149635ace735ce9c00dd9cac68b71c4e56",
+            "recipient": "0xcc1a902199de200cf5091f8f77cf83a2dccb0543",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 2
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -8598,6 +10305,15 @@
         "reasons": [],
         "exactActionFingerprint": "0x0699de71083f1a7315f28fee2e34fd64e3d1c963:0:0xa9059cbb000000000000000000000000b88cc4d799f056062472eda775096a5b544d426e000000000000000000000000000000000000000002234b786e674f8cfe2030c6|0xb948985d1a8814f0ea5757ec03dd50425e84b540:0:0xa9059cbb000000000000000000000000b88cc4d799f056062472eda775096a5b544d426e0000000000000000000000000000000000000000000004ea8216d2d1c5aadec3|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000b88cc4d799f056062472eda775096a5b544d426e0000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "none",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+        ]
       }
     },
     {
@@ -8743,6 +10459,49 @@
         "reasons": [],
         "exactActionFingerprint": "0x85d169de93fa758105ccb6fca26bc6d99c5893b2:0:0xa9059cbb0000000000000000000000007a2bda882832b16e2bb91e07bb09eb024b42cce00000000000000000000000000000000000000000016edc8eaa8e32c78a921384|0x6143eee808a3694f010cc87bf36b95969932cab1:0:0xa9059cbb0000000000000000000000007a2bda882832b16e2bb91e07bb09eb024b42cce00000000000000000000000000000000000000000000006bb48c3b0be6c1cdd50|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000007a2bda882832b16e2bb91e07bb09eb024b42cce00000000000000000000000000000000000000000000000000000000000000001",
         "actionShapeFingerprint": "0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68|0xa9059cbb:transfer address uint256:0:68"
+      },
+      "exploitImpact": {
+        "classification": "confirmed-drained",
+        "stolen": [
+          {
+            "riskCategory": "treasury-token-transfer",
+            "asset": "0x85d169DE93fa758105cCB6fCa26bC6D99c5893b2",
+            "assetSymbol": "RALINE",
+            "assetType": "token",
+            "source": "0x0d50eebf8f275cf7785971007ddf01e2c5d8f334",
+            "recipient": "0x7a2bda882832b16e2bb91e07bb09eb024b42cce0",
+            "rawAmount": "443508402332660332391175044",
+            "formattedAmount": "443508402.332660332391175044 RALINE (443508402332660332391175044 raw)",
+            "actionIndex": 0
+          },
+          {
+            "riskCategory": "lp-token-transfer",
+            "asset": "0x6143EEE808A3694f010cc87bf36b95969932cAB1",
+            "assetSymbol": "UNI-V2",
+            "assetType": "lp-token",
+            "source": "0x0d50eebf8f275cf7785971007ddf01e2c5d8f334",
+            "recipient": "0x7a2bda882832b16e2bb91e07bb09eb024b42cce0",
+            "rawAmount": "31788983267724650929488",
+            "formattedAmount": "31788.983267724650929488 UNI-V2 (31788983267724650929488 raw)",
+            "actionIndex": 1
+          },
+          {
+            "riskCategory": "direct-erc20-transfer",
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "assetType": "weth",
+            "source": "0x0d50eebf8f275cf7785971007ddf01e2c5d8f334",
+            "recipient": "0x7a2bda882832b16e2bb91e07bb09eb024b42cce0",
+            "rawAmount": "1",
+            "formattedAmount": "0.000000000000000001 WETH (1 raw)",
+            "actionIndex": 2
+          }
+        ],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+        ]
       }
     },
     {
@@ -8842,13 +10601,28 @@
         }
       ],
       "governanceAttack": {
-        "isCandidate": false,
+        "isCandidate": true,
         "descriptionMatch": false,
         "exactActionMatch": false,
         "actionShapeMatch": false,
-        "reasons": [],
+        "reasons": [
+          {
+            "kind": "governance-control",
+            "label": "Governance control change",
+            "detail": "Proposal changes governor, timelock, roles, voting parameters, thresholds, or ownership."
+          }
+        ],
         "exactActionFingerprint": "0x88eecb59a0b36bf36e6c57f7a3f75512dea2ac8f:0:0xa890c9100000000000000000000000000000000000000000000000000000000000000000",
         "actionShapeFingerprint": "0xa890c910:updatetimelock address:0:36"
+      },
+      "exploitImpact": {
+        "classification": "governance-control-damage",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Governance-control action can redirect or disable timelock custody even without an immediate asset transfer."
+        ]
       }
     },
     {
@@ -8948,13 +10722,28 @@
         }
       ],
       "governanceAttack": {
-        "isCandidate": false,
+        "isCandidate": true,
         "descriptionMatch": false,
         "exactActionMatch": false,
         "actionShapeMatch": false,
-        "reasons": [],
+        "reasons": [
+          {
+            "kind": "governance-control",
+            "label": "Governance control change",
+            "detail": "Proposal changes governor, timelock, roles, voting parameters, thresholds, or ownership."
+          }
+        ],
         "exactActionFingerprint": "0xc64c11d50bc4cef3629f067c661d7a13f1c93a55:0:0xa890c9100000000000000000000000000000000000000000000000000000000000000000",
         "actionShapeFingerprint": "0xa890c910:updatetimelock address:0:36"
+      },
+      "exploitImpact": {
+        "classification": "governance-control-damage",
+        "stolen": [],
+        "atRisk": [],
+        "saleProceeds": [],
+        "notes": [
+          "Governance-control action can redirect or disable timelock custody even without an immediate asset transfer."
+        ]
       }
     }
   ]

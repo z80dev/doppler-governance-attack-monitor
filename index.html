@@ -169,6 +169,16 @@
       color: var(--danger);
     }
 
+    .impact-badge {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .control-badge {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
     .reason {
       background: #fef3c7;
       color: #92400e;
@@ -521,10 +531,10 @@
     function renderStats() {
       const summary = state.payload.summary;
       els.stats.innerHTML = [
-        stat('Attack candidates', summary.attackCandidates),
-        stat('Description matches', summary.attackDescriptionMatches),
-        stat('Action matches', summary.attackExactActionMatches + summary.attackShapeMatches),
-        stat('Open / pending', summary.openOrPending),
+        stat('Confirmed drained', summary.confirmedDrained),
+        stat('Open at risk', summary.openAtRisk),
+        stat('LP custody candidates', summary.lpCustodyCandidates),
+        stat('Control damage', summary.governanceControlDamage),
       ].join('');
     }
 
@@ -557,7 +567,8 @@
         ['Candidates', summary.attackCandidates],
         ['Buy back and burn Q1', summary.attackDescriptionMatches],
         ['Exact actions', summary.attackExactActionMatches],
-        ['Action shape', summary.attackShapeMatches]
+        ['Action shape', summary.attackShapeMatches],
+        ['WETH proceeds', summary.confirmedWethProceeds]
       ].map(([label, count]) => '<span class="chip reason">' + escapeHtml(label) + ' · ' + count + '</span>').join('');
       els.chainChips.innerHTML = state.payload.summary.chains.map((chain) => {
         return '<span class="chip">' + escapeHtml(chain.chainName) + ' · ' + chain.count + '</span>';
@@ -606,6 +617,19 @@
         proposal.proposalState,
         proposal.outcome,
         proposal.transactionHash,
+        proposal.exploitImpact.classification,
+        proposal.exploitImpact.notes.join(' '),
+        ...proposal.exploitImpact.stolen.flatMap(impactSearchText),
+        ...proposal.exploitImpact.atRisk.flatMap(impactSearchText),
+        ...proposal.exploitImpact.saleProceeds.flatMap((proceeds) => [
+          proceeds.asset,
+          proceeds.assetSymbol || '',
+          proceeds.formattedAmount,
+          proceeds.from || '',
+          proceeds.to || '',
+          proceeds.venue || '',
+          proceeds.txHash
+        ]),
         proposal.governanceAttack.reasons.map((reason) => reason.label + ' ' + reason.detail).join(' '),
         ...proposal.actions.flatMap((action) => [
           action.target,
@@ -625,6 +649,9 @@
       const attackBadge = proposal.governanceAttack.isCandidate
         ? '<span class="badge attack-badge">Attack candidate</span>'
         : '';
+      const impactBadge = proposal.exploitImpact.classification !== 'none'
+        ? '<span class="badge ' + impactBadgeClass(proposal.exploitImpact.classification) + '">' + escapeHtml(impactLabel(proposal.exploitImpact.classification)) + '</span>'
+        : '';
       return '<details class="proposal">' +
         '<summary>' +
           '<div class="proposal-top">' +
@@ -634,7 +661,7 @@
             '</div>' +
             '<div class="kv"><div class="kv-label">Chain</div><div class="kv-value">' + escapeHtml(proposal.chainName) + ' · ' + proposal.chainId + '</div></div>' +
             '<div class="kv"><div class="kv-label">Proposal</div><div class="kv-value">' + code(shorten(proposal.proposalId, 14, 8)) + '</div></div>' +
-            '<div class="chips">' + attackBadge + '<span class="badge" data-state="' + escapeAttr(proposal.proposalState) + '">' + escapeHtml(proposal.proposalState) + '</span></div>' +
+            '<div class="chips">' + impactBadge + attackBadge + '<span class="badge" data-state="' + escapeAttr(proposal.proposalState) + '">' + escapeHtml(proposal.proposalState) + '</span></div>' +
           '</div>' +
         '</summary>' +
         '<div class="proposal-body">' +
@@ -653,6 +680,7 @@
             ]) +
             section('Votes', voteRows(proposal)) +
           '</div>' +
+          section('Exploit impact', exploitImpactRows(proposal)) +
           section('Attack signals', attackRows(proposal)) +
           section('Status', statusRows(proposal)) +
           section('Actions', actionRows(proposal)) +
@@ -680,6 +708,78 @@
       rows.push(['Tx hash', code(proposal.transactionHash || 'n/a')]);
       rows.push(['Log index', code(proposal.logIndex === null || proposal.logIndex === undefined ? 'n/a' : proposal.logIndex)]);
       return rows;
+    }
+
+    function exploitImpactRows(proposal) {
+      const rows = [['Classification', escapeHtml(impactLabel(proposal.exploitImpact.classification))]];
+
+      for (const impact of proposal.exploitImpact.stolen) {
+        rows.push(['Stolen', renderImpact(impact)]);
+      }
+
+      for (const impact of proposal.exploitImpact.atRisk) {
+        rows.push(['At risk', renderImpact(impact)]);
+      }
+
+      for (const proceeds of proposal.exploitImpact.saleProceeds) {
+        rows.push(['Sale proceeds', renderSaleProceeds(proceeds)]);
+      }
+
+      for (const note of proposal.exploitImpact.notes) {
+        rows.push(['Note', escapeHtml(note)]);
+      }
+
+      return rows;
+    }
+
+    function renderImpact(impact) {
+      const amount = impact.formattedAmount || impact.rawAmount || 'unknown amount';
+      const asset = impact.assetSymbol ? escapeHtml(impact.assetSymbol) : code(shorten(impact.asset, 8, 6));
+      const recipient = impact.recipient ? ' -> ' + code(shorten(impact.recipient, 8, 6)) : '';
+      return '<span>' + code(amount) + ' ' + asset + ' · ' + escapeHtml(impact.riskCategory) + recipient + '</span>';
+    }
+
+    function renderSaleProceeds(proceeds) {
+      const parts = [
+        code(proceeds.formattedAmount),
+        proceeds.venue ? 'via ' + code(shorten(proceeds.venue, 8, 6)) : '',
+        proceeds.to ? 'to ' + code(shorten(proceeds.to, 8, 6)) : '',
+        proceeds.txHash ? link(txUrl(proceeds.txHash), shorten(proceeds.txHash, 10, 8)) : ''
+      ].filter(Boolean);
+      return parts.join(' ');
+    }
+
+    function impactSearchText(impact) {
+      return [
+        impact.riskCategory,
+        impact.asset,
+        impact.assetSymbol || '',
+        impact.assetType,
+        impact.source,
+        impact.recipient || '',
+        impact.rawAmount || '',
+        impact.formattedAmount || ''
+      ];
+    }
+
+    function impactLabel(classification) {
+      return {
+        'confirmed-drained': 'Confirmed drained',
+        'at-risk-open-proposal': 'Open at risk',
+        'governance-control-damage': 'Control damage',
+        watchlist: 'Watchlist',
+        none: 'None'
+      }[classification] || classification;
+    }
+
+    function impactBadgeClass(classification) {
+      if (classification === 'governance-control-damage') return 'control-badge';
+      if (classification === 'confirmed-drained' || classification === 'at-risk-open-proposal') return 'impact-badge';
+      return 'reason';
+    }
+
+    function txUrl(hash) {
+      return hash ? 'https://basescan.org/tx/' + hash : '';
     }
 
     function attackRows(proposal) {
