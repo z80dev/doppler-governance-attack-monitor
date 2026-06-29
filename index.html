@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doppler Governance Attack Monitor</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fa;
+      --panel: #ffffff;
+      --ink: #16202a;
+      --muted: #64717f;
+      --line: #d9e0e7;
+      --accent: #0f766e;
+      --accent-ink: #ecfdf5;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --ok: #166534;
+      --code: #eef2f7;
+      --shadow: 0 1px 2px rgba(22, 32, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .shell {
+      width: min(1440px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 720;
+      letter-spacing: 0;
+    }
+
+    .meta {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) 180px 170px 170px auto;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    input, select, button {
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--ink);
+      padding: 0 12px;
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 104px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    button:disabled {
+      opacity: 0.64;
+      cursor: progress;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat, .proposal {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .stat {
+      padding: 14px;
+      min-height: 82px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      margin-top: 6px;
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 740;
+    }
+
+    .breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .breakdown-group {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip, .badge {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      min-height: 24px;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 650;
+      background: #edf5f4;
+      color: #115e59;
+      white-space: nowrap;
+    }
+
+    .attack-badge {
+      background: #fef2f2;
+      color: var(--danger);
+    }
+
+    .reason {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge[data-state="Active"], .badge[data-state="Pending"] {
+      background: #fff7ed;
+      color: var(--warn);
+    }
+
+    .badge[data-state="Defeated"], .badge[data-state="Canceled"], .badge[data-state="Expired"] {
+      background: #fef2f2;
+      color: var(--danger);
+    }
+
+    .badge[data-state="Succeeded"], .badge[data-state="Queued"], .badge[data-state="Executed"] {
+      background: #f0fdf4;
+      color: var(--ok);
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details.proposal {
+      overflow: clip;
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px;
+      padding-right: 48px;
+      position: relative;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      width: 22px;
+      height: 22px;
+      transform: translateY(-50%);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      font-weight: 720;
+      line-height: 1;
+    }
+
+    details[open] summary::after {
+      content: "-";
+    }
+
+    .proposal-top {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(150px, 0.55fr) minmax(150px, 0.65fr) auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .title {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .token {
+      font-weight: 720;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .description {
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .kv {
+      min-width: 0;
+    }
+
+    .kv-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .kv-value {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 650;
+    }
+
+    .proposal-body {
+      border-top: 1px solid var(--line);
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .section-title {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 720;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .rows {
+      display: grid;
+      gap: 6px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .row span:first-child {
+      color: var(--muted);
+    }
+
+    .row span:last-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    code {
+      display: inline-block;
+      max-width: 100%;
+      border-radius: 6px;
+      background: var(--code);
+      padding: 1px 5px;
+      color: #263445;
+      font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .action {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .empty, .error {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 24px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .error {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: var(--danger);
+    }
+
+    @media (max-width: 920px) {
+      .toolbar, .proposal-top, .grid, .breakdown {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      header {
+        display: grid;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell {
+        width: min(100vw - 20px, 1440px);
+        padding-top: 16px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .row, .action {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <h1>Governance Attack Monitor</h1>
+        <div class="meta" id="stateMeta">Loading</div>
+      </div>
+      <button id="refresh" type="button" aria-label="Refresh proposals">Refresh</button>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="breakdown">
+      <div class="breakdown-group">
+        <div class="section-title">Attack signals</div>
+        <div class="chips" id="attackChips"></div>
+      </div>
+      <div class="breakdown-group">
+        <div class="section-title">Chains</div>
+        <div class="chips" id="chainChips"></div>
+      </div>
+      <div class="breakdown-group">
+        <div class="section-title">States</div>
+        <div class="chips" id="stateChips"></div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" type="search" autocomplete="off" placeholder="Search token, proposer, proposal, action, calldata">
+      <select id="scopeFilter" aria-label="Scope filter">
+        <option value="attacks">Attack candidates</option>
+        <option value="open">All open proposals</option>
+        <option value="all">All fetched proposals</option>
+      </select>
+      <select id="chainFilter" aria-label="Chain filter"></select>
+      <select id="stateFilter" aria-label="State filter"></select>
+      <button id="clear" type="button">Clear</button>
+    </section>
+
+    <section class="list" id="proposalList"></section>
+  </main>
+
+  <script>
+    const state = {
+      payload: null,
+      search: '',
+      scope: 'attacks',
+      chain: 'all',
+      proposalState: 'all'
+    };
+
+    const els = {
+      refresh: document.getElementById('refresh'),
+      clear: document.getElementById('clear'),
+      search: document.getElementById('search'),
+      scopeFilter: document.getElementById('scopeFilter'),
+      chainFilter: document.getElementById('chainFilter'),
+      stateFilter: document.getElementById('stateFilter'),
+      stateMeta: document.getElementById('stateMeta'),
+      stats: document.getElementById('stats'),
+      attackChips: document.getElementById('attackChips'),
+      chainChips: document.getElementById('chainChips'),
+      stateChips: document.getElementById('stateChips'),
+      proposalList: document.getElementById('proposalList')
+    };
+
+    els.refresh.addEventListener('click', load);
+    els.clear.addEventListener('click', () => {
+      state.search = '';
+      state.scope = 'attacks';
+      state.chain = 'all';
+      state.proposalState = 'all';
+      els.search.value = '';
+      els.scopeFilter.value = 'attacks';
+      els.chainFilter.value = 'all';
+      els.stateFilter.value = 'all';
+      render();
+    });
+    els.search.addEventListener('input', (event) => {
+      state.search = event.target.value.toLowerCase().trim();
+      render();
+    });
+    els.scopeFilter.addEventListener('change', (event) => {
+      state.scope = event.target.value;
+      render();
+    });
+    els.chainFilter.addEventListener('change', (event) => {
+      state.chain = event.target.value;
+      render();
+    });
+    els.stateFilter.addEventListener('change', (event) => {
+      state.proposalState = event.target.value;
+      render();
+    });
+
+    async function load() {
+      els.refresh.disabled = true;
+
+      try {
+        const response = await fetch('./proposals.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error(await response.text());
+        state.payload = await response.json();
+        render();
+      } catch (error) {
+        els.proposalList.innerHTML = '<div class="error">' + escapeHtml(error.message || String(error)) + '</div>';
+      } finally {
+        els.refresh.disabled = false;
+      }
+    }
+
+    function render() {
+      if (!state.payload) return;
+
+      renderMeta();
+      renderStats();
+      renderFilters();
+      renderBreakdowns();
+      renderProposals();
+    }
+
+    function renderMeta() {
+      const file = state.payload.stateFile;
+      const updated = file.exists && file.updatedAt ? formatDate(file.updatedAt) : 'state file missing';
+      els.stateMeta.textContent = state.payload.statePath + ' · ' + updated;
+    }
+
+    function renderStats() {
+      const summary = state.payload.summary;
+      els.stats.innerHTML = [
+        stat('Attack candidates', summary.attackCandidates),
+        stat('Description matches', summary.attackDescriptionMatches),
+        stat('Action matches', summary.attackExactActionMatches + summary.attackShapeMatches),
+        stat('Open / pending', summary.openOrPending),
+      ].join('');
+    }
+
+    function renderFilters() {
+      const chains = state.payload.summary.chains;
+      const states = state.payload.summary.states;
+      const scopeValue = els.scopeFilter.value || state.scope;
+      const chainValue = els.chainFilter.value || state.chain;
+      const stateValue = els.stateFilter.value || state.proposalState;
+
+      els.chainFilter.innerHTML = '<option value="all">All chains</option>' + chains.map((chain) => {
+        const value = String(chain.chainId);
+        return '<option value="' + escapeAttr(value) + '">' + escapeHtml(chain.chainName) + ' (' + chain.count + ')</option>';
+      }).join('');
+      els.stateFilter.innerHTML = '<option value="all">All states</option>' + states.map((item) => {
+        return '<option value="' + escapeAttr(item.state) + '">' + escapeHtml(item.state) + ' (' + item.count + ')</option>';
+      }).join('');
+
+      els.scopeFilter.value = ['attacks', 'open', 'all'].includes(scopeValue) ? scopeValue : 'attacks';
+      els.chainFilter.value = [...els.chainFilter.options].some((option) => option.value === chainValue) ? chainValue : 'all';
+      els.stateFilter.value = [...els.stateFilter.options].some((option) => option.value === stateValue) ? stateValue : 'all';
+      state.scope = els.scopeFilter.value;
+      state.chain = els.chainFilter.value;
+      state.proposalState = els.stateFilter.value;
+    }
+
+    function renderBreakdowns() {
+      const summary = state.payload.summary;
+      els.attackChips.innerHTML = [
+        ['Candidates', summary.attackCandidates],
+        ['Buy back and burn Q1', summary.attackDescriptionMatches],
+        ['Exact actions', summary.attackExactActionMatches],
+        ['Action shape', summary.attackShapeMatches]
+      ].map(([label, count]) => '<span class="chip reason">' + escapeHtml(label) + ' · ' + count + '</span>').join('');
+      els.chainChips.innerHTML = state.payload.summary.chains.map((chain) => {
+        return '<span class="chip">' + escapeHtml(chain.chainName) + ' · ' + chain.count + '</span>';
+      }).join('') || '<span class="chip">None</span>';
+      els.stateChips.innerHTML = state.payload.summary.states.map((item) => {
+        return '<span class="chip">' + escapeHtml(item.state) + ' · ' + item.count + '</span>';
+      }).join('') || '<span class="chip">None</span>';
+    }
+
+    function renderProposals() {
+      const proposals = filteredProposals();
+
+      if (proposals.length === 0) {
+        const message = state.scope === 'attacks'
+          ? 'No open governance attack candidates found in fetched proposal records.'
+          : 'No fetched proposal records found.';
+        els.proposalList.innerHTML = '<div class="empty">' + message + '</div>';
+        return;
+      }
+
+      els.proposalList.innerHTML = proposals.map(renderProposal).join('');
+    }
+
+    function filteredProposals() {
+      return state.payload.proposals.filter((proposal) => {
+        if (state.scope === 'attacks' && !proposal.governanceAttack.isCandidate) return false;
+        if (state.scope === 'open' && !proposal.isOpenOrPending) return false;
+        if (state.chain !== 'all' && String(proposal.chainId) !== state.chain) return false;
+        if (state.proposalState !== 'all' && proposal.proposalState !== state.proposalState) return false;
+        if (!state.search) return true;
+
+        return searchableText(proposal).includes(state.search);
+      });
+    }
+
+    function searchableText(proposal) {
+      return [
+        proposal.tokenLabel,
+        proposal.chainName,
+        proposal.description,
+        proposal.proposalId,
+        proposal.proposer,
+        proposal.asset,
+        proposal.governor,
+        proposal.timelock,
+        proposal.proposalState,
+        proposal.outcome,
+        proposal.transactionHash,
+        proposal.governanceAttack.reasons.map((reason) => reason.label + ' ' + reason.detail).join(' '),
+        ...proposal.actions.flatMap((action) => [
+          action.target,
+          action.signature,
+          action.selector,
+          action.calldata,
+          action.decodedSource,
+          action.decodedSignature || '',
+          action.decodedSummary,
+          ...action.decodedArgs,
+          ...action.possibleSignatures
+        ])
+      ].join(' ').toLowerCase();
+    }
+
+    function renderProposal(proposal) {
+      const attackBadge = proposal.governanceAttack.isCandidate
+        ? '<span class="badge attack-badge">Attack candidate</span>'
+        : '';
+      return '<details class="proposal">' +
+        '<summary>' +
+          '<div class="proposal-top">' +
+            '<div class="title">' +
+              '<div class="token">' + link(proposal.tokenUrl, proposal.tokenLabel) + '</div>' +
+              '<div class="description">' + escapeHtml(proposal.description || '(empty description)') + '</div>' +
+            '</div>' +
+            '<div class="kv"><div class="kv-label">Chain</div><div class="kv-value">' + escapeHtml(proposal.chainName) + ' · ' + proposal.chainId + '</div></div>' +
+            '<div class="kv"><div class="kv-label">Proposal</div><div class="kv-value">' + code(shorten(proposal.proposalId, 14, 8)) + '</div></div>' +
+            '<div class="chips">' + attackBadge + '<span class="badge" data-state="' + escapeAttr(proposal.proposalState) + '">' + escapeHtml(proposal.proposalState) + '</span></div>' +
+          '</div>' +
+        '</summary>' +
+        '<div class="proposal-body">' +
+          '<div class="grid">' +
+            section('Addresses', [
+              ['Asset', link(proposal.assetUrl, shorten(proposal.asset, 8, 6))],
+              ['Governor', link(proposal.governorUrl, shorten(proposal.governor, 8, 6))],
+              ['Timelock', code(shorten(proposal.timelock, 8, 6))],
+              ['Proposer', link(proposal.proposerUrl, shorten(proposal.proposer, 8, 6))]
+            ]) +
+            section('Timing', [
+              ['Created', blockRef(proposal.createdBlock)],
+              ['Vote start', blockRef(proposal.voteStart)],
+              ['Vote end', blockRef(proposal.voteEnd)],
+              ['Indexed', escapeHtml(formatDate(proposal.indexedAt))]
+            ]) +
+            section('Votes', voteRows(proposal)) +
+          '</div>' +
+          section('Attack signals', attackRows(proposal)) +
+          section('Status', statusRows(proposal)) +
+          section('Actions', actionRows(proposal)) +
+        '</div>' +
+      '</details>';
+    }
+
+    function voteRows(proposal) {
+      const votes = proposal.voteTotals || {};
+      const settings = proposal.governorSettings || {};
+      return [
+        ['For', code(votes.forVotes || 'n/a')],
+        ['Against', code(votes.againstVotes || 'n/a')],
+        ['Abstain', code(votes.abstainVotes || 'n/a')],
+        ['Quorum', code(votes.quorum || 'n/a')],
+        ['Threshold', code(settings.proposalThreshold || 'n/a')],
+        ['Period', code(settings.votingPeriod || 'n/a')]
+      ];
+    }
+
+    function statusRows(proposal) {
+      const rows = proposal.statusIndicators.map((indicator) => [indicator.label, escapeHtml(indicator.value)]);
+      if (proposal.outcome && !rows.some(([label]) => label === 'Outcome')) rows.unshift(['Outcome', escapeHtml(proposal.outcome)]);
+      rows.push(['Transaction', link(proposal.txUrl, shorten(proposal.txUrl, 30, 12))]);
+      rows.push(['Tx hash', code(proposal.transactionHash || 'n/a')]);
+      rows.push(['Log index', code(proposal.logIndex === null || proposal.logIndex === undefined ? 'n/a' : proposal.logIndex)]);
+      return rows;
+    }
+
+    function attackRows(proposal) {
+      if (!proposal.governanceAttack.isCandidate) {
+        return [['Classification', 'No current attack match']];
+      }
+
+      const rows = proposal.governanceAttack.reasons.map((reason) => [
+        reason.label,
+        escapeHtml(reason.detail)
+      ]);
+
+      rows.push(['Exact fingerprint', code(shorten(proposal.governanceAttack.exactActionFingerprint || 'n/a', 46, 20))]);
+      rows.push(['Shape fingerprint', code(shorten(proposal.governanceAttack.actionShapeFingerprint || 'n/a', 46, 20))]);
+      return rows;
+    }
+
+    function actionRows(proposal) {
+      if (proposal.actions.length === 0) return [['Actions', 'None']];
+
+      return [[
+        'Actions',
+        '<div class="actions">' + proposal.actions.map((action) => {
+          const label = action.signature || action.selector || 'call';
+          const args = action.decodedArgs.length > 0
+            ? '<div class="row"><span>Args</span><span>' + action.decodedArgs.map(code).join(' ') + '</span></div>'
+            : '';
+          const candidates = action.possibleSignatures.length > 0
+            ? '<div class="row"><span>4byte</span><span>' + action.possibleSignatures.map(code).join(' ') + '</span></div>'
+            : '';
+          const decodedSignature = action.decodedSignature
+            ? '<div class="row"><span>ABI</span><span>' + code(action.decodedSignature) + '</span></div>'
+            : '';
+
+          return '<div class="action">' +
+            '<div>' + code('#' + (action.index + 1)) + '</div>' +
+            '<div class="rows">' +
+              '<div class="row"><span>Call</span><span>' + code(label) + '</span></div>' +
+              '<div class="row"><span>Target</span><span>' + link(action.targetUrl, shorten(action.target, 8, 6)) + '</span></div>' +
+              '<div class="row"><span>Value</span><span>' + code(action.valueFormatted || action.valueWei + ' wei') + '</span></div>' +
+              '<div class="row"><span>Calldata</span><span>' + escapeHtml(String(action.calldataBytes)) + ' bytes · ' + code(action.selector || '0x') + '</span></div>' +
+              '<div class="row"><span>Raw calldata</span><span>' + code(action.calldata || '0x') + '</span></div>' +
+              '<div class="row"><span>Decode source</span><span>' + code(action.decodedSource || 'unknown') + '</span></div>' +
+              decodedSignature +
+              '<div class="row"><span>Decoded</span><span>' + escapeHtml(action.decodedSummary) + '</span></div>' +
+              args +
+              candidates +
+            '</div>' +
+          '</div>';
+        }).join('') + '</div>'
+      ]];
+    }
+
+    function section(title, rows) {
+      return '<div><div class="section-title">' + escapeHtml(title) + '</div><div class="rows">' + rows.map(([label, value]) => {
+        return '<div class="row"><span>' + escapeHtml(label) + '</span><span>' + value + '</span></div>';
+      }).join('') + '</div></div>';
+    }
+
+    function stat(label, value) {
+      return '<div class="stat"><div class="stat-label">' + escapeHtml(label) + '</div><div class="stat-value">' + value + '</div></div>';
+    }
+
+    function blockRef(block) {
+      if (!block) return code('n/a');
+      return code('#' + block.number) + ' ' + escapeHtml(block.timestamp || '');
+    }
+
+    function link(url, label) {
+      if (!url || !String(url).startsWith('http')) return code(label || url || 'n/a');
+      return '<a href="' + escapeAttr(url) + '" target="_blank" rel="noreferrer">' + escapeHtml(label || url) + '</a>';
+    }
+
+    function code(value) {
+      return '<code>' + escapeHtml(String(value)) + '</code>';
+    }
+
+    function shorten(value, start, end) {
+      value = String(value || '');
+      if (value.length <= start + end + 3) return value;
+      return value.slice(0, start) + '...' + value.slice(-end);
+    }
+
+    function formatDate(value) {
+      if (!value) return 'n/a';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return value;
+      return date.toLocaleString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value);
+    }
+
+    load();
+  </script>
+</body>
+</html>
