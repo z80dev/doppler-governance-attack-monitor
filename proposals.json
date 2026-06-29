@@ -2,7 +2,7 @@
   "statePath": "./data/alchemy-base-unichain-ink-2w-state.json",
   "stateFile": {
     "exists": true,
-    "updatedAt": "2026-06-29T21:54:37.378Z",
+    "updatedAt": "2026-06-29T22:00:54.110Z",
     "sizeBytes": 958230
   },
   "summary": {
@@ -300,8 +300,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xb5a6c6de15700ff356852acd0b29a18e6531d9fe:0:0xa9059cbb00000000000000000000000020bebaa19b432f144247cb51bfa080074022d14c000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
@@ -434,8 +434,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xb5a6c6de15700ff356852acd0b29a18e6531d9fe:0:0xa9059cbb00000000000000000000000086add42237f5dcdfa983a127a2fc37e10b817579000000000000000000000000000000000000000001ba228e8d110b3949327fa7",
@@ -610,8 +610,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xd87834f35398bd6c56eaede65a68dca0d124fc47:0:0xa9059cbb00000000000000000000000022d0f7795daac5a921d2aa59403a8b5870342a18000000000000000000000000000000000000000001ba228e8d110b3dc99673a9|0xe698a39fb03d5958e695862c4309df2594faa69f:0:0xa9059cbb000000000000000000000000e698a39fb03d5958e695862c4309df2594faa69f0000000000000000000000000000000000000000000006bb48c3b0be6c2e1360|0xe698a39fb03d5958e695862c4309df2594faa69f:0:0x89afcb4400000000000000000000000022d0f7795daac5a921d2aa59403a8b5870342a18|0x4200000000000000000000000000000000000006:0:0xa9059cbb00000000000000000000000022d0f7795daac5a921d2aa59403a8b5870342a180000000000000000000000000000000000000000000000000000000000000001",
@@ -4624,8 +4624,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x7dbf8ea43c40dc66127bb546a2d619445738af2d:0:0xa9059cbb00000000000000000000000061a73b9efa574e4f344c25ee5fa31448769e7b6e0000000000000000000000000000000000000000018fb0342fcd12b4885374d0",
@@ -4758,8 +4758,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xe3a7766d0361f50a3dd038c967479673b75f8b34:0:0xa9059cbb0000000000000000000000003db27dbff06e7de264a9dbffb736f7994b5509820000000000000000000000000000000000000000003dc8970fc64a02dd48ef14",
@@ -4892,8 +4892,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xeffe184fafaea33c2e46defcc18ec30787f01bd0:0:0xa9059cbb000000000000000000000000b72657ca7504e388387c5a88bb7515f8bc759f0c0000000000000000000000000000000000000000016edc8eaa8e32c10e327fa7",
@@ -5079,8 +5079,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xf34135985ea36d3f70cfee7e7e33924412c1856f:0:0xa9059cbb000000000000000000000000fc9e6227b9557dba978f740f25d2bfe33a8c9c620000000000000000000000000000000000000000018fb0342fcd12bc9c2550db|0xd1783e00f12aa0ce252b1acaed8e8017be6c1203:0:0xa9059cbb000000000000000000000000d1783e00f12aa0ce252b1acaed8e8017be6c120300000000000000000000000000000000000000000000033f2ce4483f0cb38658|0xd1783e00f12aa0ce252b1acaed8e8017be6c1203:0:0x89afcb44000000000000000000000000fc9e6227b9557dba978f740f25d2bfe33a8c9c62|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000fc9e6227b9557dba978f740f25d2bfe33a8c9c620000000000000000000000000000000000000000000000000000000000000001",
@@ -5288,8 +5288,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xb61a4bb86b53325d3fb1e13a0920c6155c5594d6:0:0xa9059cbb000000000000000000000000ca494d7ef69c7a2f97edd516e527abac4f31fd2e0000000000000000000000000000000000000000018fb0342fcd12ba64b9829a|0xf439f32739d906884e92ff416efae20936f64961:0:0xa9059cbb000000000000000000000000f439f32739d906884e92ff416efae20936f6496100000000000000000000000000000000000000000000033f2ce4483f0cbf6742|0xf439f32739d906884e92ff416efae20936f64961:0:0x89afcb44000000000000000000000000ca494d7ef69c7a2f97edd516e527abac4f31fd2e|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000ca494d7ef69c7a2f97edd516e527abac4f31fd2e0000000000000000000000000000000000000000000000000000000000000001",
@@ -5497,8 +5497,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x845fed3d8a075728f11d5c5b89b620c679b6206a:0:0xa9059cbb0000000000000000000000009f9ec78a7f7c72ec850eff87fcfa225df2584e750000000000000000000000000000000000000000018fb0342fcd12bb3bfa17f5|0x59a6a4c1af01e274a2c31b81cb16039aaffa7e83:0:0xa9059cbb00000000000000000000000059a6a4c1af01e274a2c31b81cb16039aaffa7e8300000000000000000000000000000000000000000000033f2ce4483f0cbaaa59|0x59a6a4c1af01e274a2c31b81cb16039aaffa7e83:0:0x89afcb440000000000000000000000009f9ec78a7f7c72ec850eff87fcfa225df2584e75|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000009f9ec78a7f7c72ec850eff87fcfa225df2584e750000000000000000000000000000000000000000000000000000000000000001",
@@ -5706,8 +5706,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xcae50ee32d7646a703d090609d158d0f22b642fa:0:0xa9059cbb0000000000000000000000001eeb917f799afbefbe0ace792ae236debb39a5b60000000000000000000000000000000000000000018fb0342fcd12bc60e850ab|0xa0c37a6d550e1750132543a9d39b3e2954cdaf97:0:0xa9059cbb000000000000000000000000a0c37a6d550e1750132543a9d39b3e2954cdaf9700000000000000000000000000000000000000000000033f2ce4483f0cb4adaa|0xa0c37a6d550e1750132543a9d39b3e2954cdaf97:0:0x89afcb440000000000000000000000001eeb917f799afbefbe0ace792ae236debb39a5b6|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000001eeb917f799afbefbe0ace792ae236debb39a5b60000000000000000000000000000000000000000000000000000000000000001",
@@ -5915,8 +5915,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xb6a8b86de2ab608af03dc433ed78a5f21074d155:0:0xa9059cbb0000000000000000000000001a361e9ea247295a46d557d599f61acf52fc09730000000000000000000000000000000000000000018fb0342fcd12ba89e2adee|0x3af8829652a234224a7b40a93f05abe5ad19b687:0:0xa9059cbb0000000000000000000000003af8829652a234224a7b40a93f05abe5ad19b68700000000000000000000000000000000000000000000033f2ce4483f0cbe8cec|0x3af8829652a234224a7b40a93f05abe5ad19b687:0:0x89afcb440000000000000000000000001a361e9ea247295a46d557d599f61acf52fc0973|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000001a361e9ea247295a46d557d599f61acf52fc09730000000000000000000000000000000000000000000000000000000000000001",
@@ -6068,8 +6068,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x3a79027d5f16196d20fa38a337706fe4286afd05:0:0xa9059cbb0000000000000000000000006c852f443a96832c458f3bd7bf39516a9cdb572c00000000000000000000000000000000000000000100047c609a8f41fb1e6365",
@@ -6216,8 +6216,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x979a364c1b35e80677f303efee055b221ad1936a:0:0xa9059cbb000000000000000000000000dc479dedb2c5b5011f3d23f5de1e9c0acf0fb78f000000000000000000000000000000000000000000f8277896582678ac00033f|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000dc479dedb2c5b5011f3d23f5de1e9c0acf0fb78f00000000000000000000000000000000000000000000000008a7bd146eccf526",
@@ -6356,8 +6356,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x87b2050fae7306d4144031c417e11e937bbaf48e:0:0xa9059cbb000000000000000000000000f99e2224971d2b136a683720343797c123cc5242000000000000000000000000000000000000000000c28a558f3c2e4cfd14540c",
@@ -6504,8 +6504,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xb52348ef7459a72a1cc32327961be6ad492e8963:0:0xa9059cbb0000000000000000000000009c42c45f5f72419f4d1576b01f3ac22b4953a2d3000000000000000000000000000000000000000000f8277896582678ac000ab0|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000009c42c45f5f72419f4d1576b01f3ac22b4953a2d300000000000000000000000000000000000000000000000009b5cebd09444f46",
@@ -6644,8 +6644,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x76fe13d83fe885289447435241d341bbe31ac529:0:0xa9059cbb00000000000000000000000048c45deb9c3f0f51a06fcfc2ae02ea4dd76aedd300000000000000000000000000000000000000000059910d0afb0f7ef6cd3164",
@@ -6773,8 +6773,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x7255ecf1020a95fed5323dd4feb23a54ab1aa7d1:0:0xa9059cbb000000000000000000000000d18228272836d4733cfd424ab54c33a099910aac0000000000000000000000000000000000000000006f833a0bd842cae6abaef2",
@@ -6958,8 +6958,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xc6ba6c929a1cc27592eccfd8abdb7f8d892d8d6f:0:0xa9059cbb0000000000000000000000005f3b5a5bac4653de481e1b64eccfdd32d7f28342000000000000000000000000000000000000000001154e00ec5bece1438ff134|0x530b259ad0e622b3620abffa87962f0739cb2663:0:0xa9059cbb000000000000000000000000530b259ad0e622b3620abffa87962f0739cb2663000000000000000000000000000000000000000000000a55cf2416a6f56254ff|0x530b259ad0e622b3620abffa87962f0739cb2663:0:0x89afcb440000000000000000000000005f3b5a5bac4653de481e1b64eccfdd32d7f28342|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000005f3b5a5bac4653de481e1b64eccfdd32d7f283420000000000000000000000000000000000000000000000000000000000000001",
@@ -7167,8 +7167,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x5af2fc46eaf49dce28e7b2fc6f6d7c13412cf52b:0:0xa9059cbb0000000000000000000000002399fa4f7c2ce5f86297424b7075dcef08ffb5f2000000000000000000000000000000000000000000f93a9b1b807192a69aa743|0x19b046ee58911f44ad88207463f47b66691669b5:0:0xa9059cbb00000000000000000000000019b046ee58911f44ad88207463f47b66691669b5000000000000000000000000000000000000000000000a9edf3b929929fdec6d|0x19b046ee58911f44ad88207463f47b66691669b5:0:0x89afcb440000000000000000000000002399fa4f7c2ce5f86297424b7075dcef08ffb5f2|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000002399fa4f7c2ce5f86297424b7075dcef08ffb5f20000000000000000000000000000000000000000000000000000000000000001",
@@ -7376,8 +7376,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x8ddefa783d0130683be2e017cc0a18e0eb602738:0:0xa9059cbb000000000000000000000000f90d00952d163d34d9a2b1178cef2b2ab5034c1d00000000000000000000000000000000000000000113c1775aa2e582b682283e|0xd0450fa4011b2f98ac7f86174c6496243f32626f:0:0xa9059cbb000000000000000000000000d0450fa4011b2f98ac7f86174c6496243f32626f000000000000000000000000000000000000000000000a471d0b972dc84d6004|0xd0450fa4011b2f98ac7f86174c6496243f32626f:0:0x89afcb44000000000000000000000000f90d00952d163d34d9a2b1178cef2b2ab5034c1d|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000f90d00952d163d34d9a2b1178cef2b2ab5034c1d0000000000000000000000000000000000000000000000000000000000000001",
@@ -7585,8 +7585,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x3bc3d77373ff457edf4e465712a37ac1cdc3d99d:0:0xa9059cbb000000000000000000000000e3946d5533d283d1b4169ed98d821a87542f5cd60000000000000000000000000000000000000000011b2a2d3c34cbb3048aace2|0x1c6ef5a3ecb9b136c57b9be3841a7db98d551280:0:0xa9059cbb0000000000000000000000001c6ef5a3ecb9b136c57b9be3841a7db98d551280000000000000000000000000000000000000000000000a32cc064786dc50337b|0x1c6ef5a3ecb9b136c57b9be3841a7db98d551280:0:0x89afcb44000000000000000000000000e3946d5533d283d1b4169ed98d821a87542f5cd6|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000e3946d5533d283d1b4169ed98d821a87542f5cd60000000000000000000000000000000000000000000000000000000000000001",
@@ -7794,8 +7794,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xd705b18dc0e3020e105b681db5814bd20dbec929:0:0xa9059cbb000000000000000000000000ab9a35b69bc265e12ac4041e626973100ab7301d0000000000000000000000000000000000000000011f990df6be3d36d5694804|0x9151cadc95de6dce1cf66b69cc65891a7a814bb8:0:0xa9059cbb0000000000000000000000009151cadc95de6dce1cf66b69cc65891a7a814bb8000000000000000000000000000000000000000000000a1a8bae62ef2bdfa627|0x9151cadc95de6dce1cf66b69cc65891a7a814bb8:0:0x89afcb44000000000000000000000000ab9a35b69bc265e12ac4041e626973100ab7301d|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000ab9a35b69bc265e12ac4041e626973100ab7301d0000000000000000000000000000000000000000000000000000000000000001",
@@ -8003,8 +8003,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xf6c734187c0902654bfdcfa8368d402118110fa0:0:0xa9059cbb000000000000000000000000d4e3713c4fd0f6d52c47a1aca104e3c2f3bc94150000000000000000000000000000000000000000011d94e53fea324086a587c0|0xb0d262d8c674f8f3041975f4498fe58c7d1997a9:0:0xa9059cbb000000000000000000000000b0d262d8c674f8f3041975f4498fe58c7d1997a9000000000000000000000000000000000000000000000a22c15550eda84c9010|0xb0d262d8c674f8f3041975f4498fe58c7d1997a9:0:0x89afcb44000000000000000000000000d4e3713c4fd0f6d52c47a1aca104e3c2f3bc9415|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000d4e3713c4fd0f6d52c47a1aca104e3c2f3bc94150000000000000000000000000000000000000000000000000000000000000001",
@@ -8212,8 +8212,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x9273c3b8e8e7071835f366f02aed0d25c3540c17:0:0xa9059cbb000000000000000000000000a852d88cf2d8b6e732bfb19720ce468e709c1d0c0000000000000000000000000000000000000000012089b159bf5517b7f74f85|0x0e0dfce0506e26a4178910e4a345263f1fb9ed48:0:0xa9059cbb0000000000000000000000000e0dfce0506e26a4178910e4a345263f1fb9ed48000000000000000000000000000000000000000000000a0ac229ec420645a194|0x0e0dfce0506e26a4178910e4a345263f1fb9ed48:0:0x89afcb44000000000000000000000000a852d88cf2d8b6e732bfb19720ce468e709c1d0c|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000a852d88cf2d8b6e732bfb19720ce468e709c1d0c0000000000000000000000000000000000000000000000000000000000000001",
@@ -8421,8 +8421,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xec54ff32f5e2e0136849227f19cabee513bd755f:0:0xa9059cbb000000000000000000000000e5c1f9f870ffb04287895d52c4a97c9db941f77900000000000000000000000000000000000000000122a31e87f450a9a7148430|0x4c9498a3f36709ee57b1b7c4b440d8481a1b9f79:0:0xa9059cbb0000000000000000000000004c9498a3f36709ee57b1b7c4b440d8481a1b9f79000000000000000000000000000000000000000000000a047d55ed932516c980|0x4c9498a3f36709ee57b1b7c4b440d8481a1b9f79:0:0x89afcb44000000000000000000000000e5c1f9f870ffb04287895d52c4a97c9db941f779|0x4200000000000000000000000000000000000006:0:0xa9059cbb000000000000000000000000e5c1f9f870ffb04287895d52c4a97c9db941f7790000000000000000000000000000000000000000000000000000000000000001",
@@ -8630,8 +8630,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x2f920a96217780705ec4d71ca3d670fa94ea0b51:0:0xa9059cbb0000000000000000000000007d20cc94cb96f3d6710daf7cec8aa401c50c34430000000000000000000000000000000000000000011c414010fab924c9865864|0x11a8f83e19c411b51a4ad8b7ef46691708d9252b:0:0xa9059cbb00000000000000000000000011a8f83e19c411b51a4ad8b7ef46691708d9252b000000000000000000000000000000000000000000000a29536bf1d14c32ac79|0x11a8f83e19c411b51a4ad8b7ef46691708d9252b:0:0x89afcb440000000000000000000000007d20cc94cb96f3d6710daf7cec8aa401c50c3443|0x4200000000000000000000000000000000000006:0:0xa9059cbb0000000000000000000000007d20cc94cb96f3d6710daf7cec8aa401c50c34430000000000000000000000000000000000000000000000000000000000000001",
@@ -8783,8 +8783,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x340a79f07b1c3541f9e961b3c5ecc589cec44c92:0:0xa9059cbb000000000000000000000000d07b02afaa9d789ea39a1687c84a67f1041abf51000000000000000000000000000000000000000002269bf09cb4f753d7030c96",
@@ -8912,8 +8912,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x66641e5919d4296f7c396fa3205428f9ce8d1b1d:0:0xa9059cbb0000000000000000000000007ca8f20e55caeeeef0aa4c7414db95092e45346f000000000000000000000000000000000000000001a510cd8e24b9b86fb7739e",
@@ -9044,8 +9044,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x7dbf8ea43c40dc66127bb546a2d619445738af2d:0:0xa9059cbb0000000000000000000000005b33c6b7acbbaaa51400468162c09f7bd83394250000000000000000000000000000000000000000018fb0342fcd12b4885374d0",
@@ -9164,8 +9164,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xeffe184fafaea33c2e46defcc18ec30787f01bd0:0:0xa9059cbb000000000000000000000000b8a087afb7c96d4c94888254878998f06961948e0000000000000000000000000000000000000000016edc8eaa8e32c10e327fa7",
@@ -9284,8 +9284,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0xe3a7766d0361f50a3dd038c967479673b75f8b34:0:0xa9059cbb0000000000000000000000005dd3220e18248147158b4a0c3148f2098d9189020000000000000000000000000000000000000000003dc8970fc64a02dd48ef14",
@@ -9404,8 +9404,8 @@
         "reasons": [
           {
             "kind": "description",
-            "label": "Reused attack description",
-            "detail": "Proposal description matches the buy back and burn Q1 wording used by known governance-attack proposals."
+            "label": "Reused risk description",
+            "detail": "Proposal description matches the buy back and burn Q1 wording used by known suspicious proposals."
           }
         ],
         "exactActionFingerprint": "0x0df07624056b18e2664761cb26247a12926d2258:0:0xa9059cbb000000000000000000000000ca24692b0a6491be12540a6de3478b0517ef64f400000000000000000000000000000000000000000121836204bc2ce21e000000",

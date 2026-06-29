@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Doppler Governance Attack Monitor</title>
+  <title>Gov Monitor</title>
   <style>
     :root {
       color-scheme: light;
@@ -406,7 +406,7 @@
   <main class="shell">
     <header>
       <div>
-        <h1>Governance Attack Monitor</h1>
+        <h1>Gov Monitor</h1>
         <div class="meta" id="stateMeta">Loading</div>
       </div>
       <button id="refresh" type="button" aria-label="Refresh proposals">Refresh</button>
@@ -416,7 +416,7 @@
 
     <section class="breakdown">
       <div class="breakdown-group">
-        <div class="section-title">Attack signals</div>
+        <div class="section-title">Risk signals</div>
         <div class="chips" id="attackChips"></div>
       </div>
       <div class="breakdown-group">
@@ -432,7 +432,7 @@
     <section class="toolbar">
       <input id="search" type="search" autocomplete="off" placeholder="Search token, proposer, proposal, action, calldata">
       <select id="scopeFilter" aria-label="Scope filter">
-        <option value="attacks">Attack candidates</option>
+        <option value="attacks">Risk candidates</option>
         <option value="open">All open proposals</option>
         <option value="all">All fetched proposals</option>
       </select>
@@ -583,7 +583,7 @@
 
       if (proposals.length === 0) {
         const message = state.scope === 'attacks'
-          ? 'No open governance attack candidates found in fetched proposal records.'
+          ? 'No open risk candidates found in fetched proposal records.'
           : 'No fetched proposal records found.';
         els.proposalList.innerHTML = '<div class="empty">' + message + '</div>';
         return;
@@ -647,7 +647,7 @@
 
     function renderProposal(proposal) {
       const attackBadge = proposal.governanceAttack.isCandidate
-        ? '<span class="badge attack-badge">Attack candidate</span>'
+        ? '<span class="badge attack-badge">Risk candidate</span>'
         : '';
       const impactBadge = proposal.exploitImpact.classification !== 'none'
         ? '<span class="badge ' + impactBadgeClass(proposal.exploitImpact.classification) + '">' + escapeHtml(impactLabel(proposal.exploitImpact.classification)) + '</span>'
@@ -681,7 +681,7 @@
             section('Votes', voteRows(proposal)) +
           '</div>' +
           section('Exploit impact', exploitImpactRows(proposal)) +
-          section('Attack signals', attackRows(proposal)) +
+          section('Risk signals', attackRows(proposal)) +
           section('Status', statusRows(proposal)) +
           section('Actions', actionRows(proposal)) +
         '</div>' +
@@ -784,7 +784,7 @@
 
     function attackRows(proposal) {
       if (!proposal.governanceAttack.isCandidate) {
-        return [['Classification', 'No current attack match']];
+        return [['Classification', 'No current risk match']];
       }
 
       const rows = proposal.governanceAttack.reasons.map((reason) => [
