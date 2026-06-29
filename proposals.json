@@ -2,7 +2,7 @@
   "statePath": "./data/alchemy-base-unichain-ink-2w-state.json",
   "stateFile": {
     "exists": true,
-    "updatedAt": "2026-06-29T22:08:11.893Z",
+    "updatedAt": "2026-06-29T22:20:11.612Z",
     "sizeBytes": 958230
   },
   "summary": {
@@ -19,6 +19,7 @@
     "lpCustodyCandidates": 14,
     "governanceControlDamage": 6,
     "confirmedWethProceeds": "15.041498026389724977",
+    "openWethAtRisk": "46.449948711449773478",
     "chains": [
       {
         "chainId": 8453,
@@ -2253,7 +2254,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "LP transfer candidate; live LP balance and underlying reserve math is not populated for this proposal."
         ]
       }
     },
@@ -3738,11 +3739,21 @@
             "recipient": "0x64e7f8bfe9255e1a67fa94137b0dcedf21425272",
             "rawAmount": "530078116677541656602611774",
             "formattedAmount": "530078116.677541656602611774 WLR (530078116677541656602611774 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "530078116677541656602611774",
+            "requestedFormatted": "530078116.677541656602611774 WLR",
+            "sourceBalanceRaw": "530078116677541656602611774",
+            "sourceBalanceFormatted": "530078116.677541656602611774 WLR",
+            "amountAtRiskRaw": "530078116677541656602611774",
+            "amountAtRiskFormatted": "530078116.677541656602611774 WLR",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -3867,11 +3878,21 @@
             "recipient": "0x40d2c62800dae5d029b7b6f24d7c334dd5520f02",
             "rawAmount": "443508402332660304534732711",
             "formattedAmount": "443508402.332660304534732711 WAGWAG (443508402332660304534732711 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "443508402332660304534732711",
+            "requestedFormatted": "443508402.332660304534732711 WAGWAG",
+            "sourceBalanceRaw": "443508402332660304534732711",
+            "sourceBalanceFormatted": "443508402.332660304534732711 WAGWAG",
+            "amountAtRiskRaw": "443508402332660304534732711",
+            "amountAtRiskFormatted": "443508402.332660304534732711 WAGWAG",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -3996,11 +4017,21 @@
             "recipient": "0xc1096e63b8c85b49495aa9d5190a10a0007e619d",
             "rawAmount": "483193501202343787760940240",
             "formattedAmount": "483193501.20234378776094024 CF (483193501202343787760940240 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "483193501202343787760940240",
+            "requestedFormatted": "483193501.20234378776094024 CF",
+            "sourceBalanceRaw": "483193501202343787760940240",
+            "sourceBalanceFormatted": "483193501.20234378776094024 CF",
+            "amountAtRiskRaw": "483193501202343787760940240",
+            "amountAtRiskFormatted": "483193501.20234378776094024 CF",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -4125,11 +4156,21 @@
             "recipient": "0x319c95b6c6ddaf9000781d4c72c3088a6bbb5924",
             "rawAmount": "443508402332660304534732711",
             "formattedAmount": "443508402.332660304534732711 BRRRR (443508402332660304534732711 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "443508402332660304534732711",
+            "requestedFormatted": "443508402.332660304534732711 BRRRR",
+            "sourceBalanceRaw": "443508402332660304534732711",
+            "sourceBalanceFormatted": "443508402.332660304534732711 BRRRR",
+            "amountAtRiskRaw": "443508402332660304534732711",
+            "amountAtRiskFormatted": "443508402.332660304534732711 BRRRR",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -4254,11 +4295,21 @@
             "recipient": "0x14f79aea7dd1ebc63834859e96fb3675c437db1a",
             "rawAmount": "443508402332660304534732711",
             "formattedAmount": "443508402.332660304534732711 SPACEXEXPLORER (443508402332660304534732711 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "443508402332660304534732711",
+            "requestedFormatted": "443508402.332660304534732711 SPACEXEXPLORER",
+            "sourceBalanceRaw": "443508402332660304534732711",
+            "sourceBalanceFormatted": "443508402.332660304534732711 SPACEXEXPLORER",
+            "amountAtRiskRaw": "443508402332660304534732711",
+            "amountAtRiskFormatted": "443508402.332660304534732711 SPACEXEXPLORER",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -4383,11 +4434,21 @@
             "recipient": "0x6039a341eb087fd1f3ab28434a38298d65fdeefd",
             "rawAmount": "483193501202343787760940240",
             "formattedAmount": "483193501.20234378776094024 EMOJIPIXELS (483193501202343787760940240 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "483193501202343787760940240",
+            "requestedFormatted": "483193501.20234378776094024 EMOJIPIXELS",
+            "sourceBalanceRaw": "483193501202343787760940240",
+            "sourceBalanceFormatted": "483193501.20234378776094024 EMOJIPIXELS",
+            "amountAtRiskRaw": "483193501202343787760940240",
+            "amountAtRiskFormatted": "483193501.20234378776094024 EMOJIPIXELS",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -4512,11 +4573,21 @@
             "recipient": "0x32461f638a3862f6eda405e35b1dcb8f0d613cea",
             "rawAmount": "443508402332660304534732711",
             "formattedAmount": "443508402.332660304534732711 BUILDING (443508402332660304534732711 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "443508402332660304534732711",
+            "requestedFormatted": "443508402.332660304534732711 BUILDING",
+            "sourceBalanceRaw": "443508402332660304534732711",
+            "sourceBalanceFormatted": "443508402.332660304534732711 BUILDING",
+            "amountAtRiskRaw": "443508402332660304534732711",
+            "amountAtRiskFormatted": "443508402.332660304534732711 BUILDING",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -5135,7 +5206,15 @@
             "recipient": "0xfc9e6227b9557dba978f740f25d2bfe33a8c9c62",
             "rawAmount": "483193501202343822453199067",
             "formattedAmount": "483193501.202343822453199067 RADIO (483193501202343822453199067 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "483193501202343822453199067",
+            "requestedFormatted": "483193501.202343822453199067 RADIO",
+            "sourceBalanceRaw": "483193501202343822453199067",
+            "sourceBalanceFormatted": "483193501.202343822453199067 RADIO",
+            "amountAtRiskRaw": "483193501202343822453199067",
+            "amountAtRiskFormatted": "483193501.202343822453199067 RADIO",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -5146,7 +5225,30 @@
             "recipient": "0xd1783e00f12aa0ce252b1acaed8e8017be6c1203",
             "rawAmount": "15332479115120629483096",
             "formattedAmount": "15332.479115120629483096 UNI-V2 (15332479115120629483096 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "15332479115120629483096",
+            "requestedFormatted": "15332.479115120629483096 UNI-V2",
+            "sourceBalanceRaw": "15332479115120629483096",
+            "sourceBalanceFormatted": "15332.479115120629483096 UNI-V2",
+            "amountAtRiskRaw": "15332479115120629483096",
+            "amountAtRiskFormatted": "15332.479115120629483096 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "16139451700126978404258",
+            "lpUnderlying": [
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "593970379727665009",
+                "formattedAmount": "0.593970379727665009 WETH"
+              },
+              {
+                "asset": "0xF34135985Ea36D3f70cFeE7E7E33924412c1856F",
+                "assetSymbol": "RADIO",
+                "rawAmount": "398030049543095558439554884",
+                "formattedAmount": "398030049.543095558439554884 RADIO"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -5157,12 +5259,20 @@
             "recipient": "0xfc9e6227b9557dba978f740f25d2bfe33a8c9c62",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -5344,7 +5454,15 @@
             "recipient": "0xca494d7ef69c7a2f97edd516e527abac4f31fd2e",
             "rawAmount": "483193501202343812933452442",
             "formattedAmount": "483193501.202343812933452442 LOTTO (483193501202343812933452442 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "483193501202343812933452442",
+            "requestedFormatted": "483193501.202343812933452442 LOTTO",
+            "sourceBalanceRaw": "483193501202343812933452442",
+            "sourceBalanceFormatted": "483193501.202343812933452442 LOTTO",
+            "amountAtRiskRaw": "483193501202343812933452442",
+            "amountAtRiskFormatted": "483193501.202343812933452442 LOTTO",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -5355,7 +5473,30 @@
             "recipient": "0xf439f32739d906884e92ff416efae20936f64961",
             "rawAmount": "15332479115120630261570",
             "formattedAmount": "15332.47911512063026157 UNI-V2 (15332479115120630261570 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "15332479115120630261570",
+            "requestedFormatted": "15332.47911512063026157 UNI-V2",
+            "sourceBalanceRaw": "15332479115120630261570",
+            "sourceBalanceFormatted": "15332.47911512063026157 UNI-V2",
+            "amountAtRiskRaw": "15332479115120630261570",
+            "amountAtRiskFormatted": "15332.47911512063026157 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "16139451700126979223705",
+            "lpUnderlying": [
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "626451675074216161",
+                "formattedAmount": "0.626451675074216161 WETH"
+              },
+              {
+                "asset": "0xB61A4BB86B53325D3Fb1e13A0920c6155C5594D6",
+                "assetSymbol": "LOTTO",
+                "rawAmount": "380547339747896221145526407",
+                "formattedAmount": "380547339.747896221145526407 LOTTO"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -5366,12 +5507,20 @@
             "recipient": "0xca494d7ef69c7a2f97edd516e527abac4f31fd2e",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -5553,7 +5702,15 @@
             "recipient": "0x9f9ec78a7f7c72ec850eff87fcfa225df2584e75",
             "rawAmount": "483193501202343816544786421",
             "formattedAmount": "483193501.202343816544786421 JSTC (483193501202343816544786421 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "483193501202343816544786421",
+            "requestedFormatted": "483193501.202343816544786421 JSTC",
+            "sourceBalanceRaw": "483193501202343816544786421",
+            "sourceBalanceFormatted": "483193501.202343816544786421 JSTC",
+            "amountAtRiskRaw": "483193501202343816544786421",
+            "amountAtRiskFormatted": "483193501.202343816544786421 JSTC",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -5564,7 +5721,30 @@
             "recipient": "0x59a6a4c1af01e274a2c31b81cb16039aaffa7e83",
             "rawAmount": "15332479115120629951065",
             "formattedAmount": "15332.479115120629951065 UNI-V2 (15332479115120629951065 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "15332479115120629951065",
+            "requestedFormatted": "15332.479115120629951065 UNI-V2",
+            "sourceBalanceRaw": "15332479115120629951065",
+            "sourceBalanceFormatted": "15332.479115120629951065 UNI-V2",
+            "amountAtRiskRaw": "15332479115120629951065",
+            "amountAtRiskFormatted": "15332.479115120629951065 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "16139451700126978896857",
+            "lpUnderlying": [
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "679468991452428515",
+                "formattedAmount": "0.679468991452428515 WETH"
+              },
+              {
+                "asset": "0x845FeD3D8A075728F11d5C5b89b620c679B6206a",
+                "assetSymbol": "JSTC",
+                "rawAmount": "367517178333332096261742559",
+                "formattedAmount": "367517178.333332096261742559 JSTC"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -5575,12 +5755,20 @@
             "recipient": "0x9f9ec78a7f7c72ec850eff87fcfa225df2584e75",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -5762,7 +5950,15 @@
             "recipient": "0x1eeb917f799afbefbe0ace792ae236debb39a5b6",
             "rawAmount": "483193501202343821459345579",
             "formattedAmount": "483193501.202343821459345579 COINIT (483193501202343821459345579 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "483193501202343821459345579",
+            "requestedFormatted": "483193501.202343821459345579 COINIT",
+            "sourceBalanceRaw": "483193501202343821459345579",
+            "sourceBalanceFormatted": "483193501.202343821459345579 COINIT",
+            "amountAtRiskRaw": "483193501202343821459345579",
+            "amountAtRiskFormatted": "483193501.202343821459345579 COINIT",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -5773,7 +5969,30 @@
             "recipient": "0xa0c37a6d550e1750132543a9d39b3e2954cdaf97",
             "rawAmount": "15332479115120629558698",
             "formattedAmount": "15332.479115120629558698 UNI-V2 (15332479115120629558698 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "15332479115120629558698",
+            "requestedFormatted": "15332.479115120629558698 UNI-V2",
+            "sourceBalanceRaw": "15332479115120629558698",
+            "sourceBalanceFormatted": "15332.479115120629558698 UNI-V2",
+            "amountAtRiskRaw": "15332479115120629558698",
+            "amountAtRiskFormatted": "15332.479115120629558698 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "16139451700126978483839",
+            "lpUnderlying": [
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "856391713815803486",
+                "formattedAmount": "0.856391713815803486 WETH"
+              },
+              {
+                "asset": "0xcAe50Ee32D7646A703d090609D158D0F22b642FA",
+                "assetSymbol": "COINIT",
+                "rawAmount": "323095611688800636244638380",
+                "formattedAmount": "323095611.68880063624463838 COINIT"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -5784,12 +6003,20 @@
             "recipient": "0x1eeb917f799afbefbe0ace792ae236debb39a5b6",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -5971,7 +6198,15 @@
             "recipient": "0x1a361e9ea247295a46d557d599f61acf52fc0973",
             "rawAmount": "483193501202343813556907502",
             "formattedAmount": "483193501.202343813556907502 MODU (483193501202343813556907502 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "483193501202343813556907502",
+            "requestedFormatted": "483193501.202343813556907502 MODU",
+            "sourceBalanceRaw": "483193501202343813556907502",
+            "sourceBalanceFormatted": "483193501.202343813556907502 MODU",
+            "amountAtRiskRaw": "483193501202343813556907502",
+            "amountAtRiskFormatted": "483193501.202343813556907502 MODU",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -5982,7 +6217,30 @@
             "recipient": "0x3af8829652a234224a7b40a93f05abe5ad19b687",
             "rawAmount": "15332479115120630205676",
             "formattedAmount": "15332.479115120630205676 UNI-V2 (15332479115120630205676 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "15332479115120630205676",
+            "requestedFormatted": "15332.479115120630205676 UNI-V2",
+            "sourceBalanceRaw": "15332479115120630205676",
+            "sourceBalanceFormatted": "15332.479115120630205676 UNI-V2",
+            "amountAtRiskRaw": "15332479115120630205676",
+            "amountAtRiskFormatted": "15332.479115120630205676 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "16139451700126979164869",
+            "lpUnderlying": [
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "918092141007326283",
+                "formattedAmount": "0.918092141007326283 WETH"
+              },
+              {
+                "asset": "0xB6a8b86De2AB608AF03dC433ED78a5f21074d155",
+                "assetSymbol": "MODU",
+                "rawAmount": "286708219965609274866694032",
+                "formattedAmount": "286708219.965609274866694032 MODU"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -5993,12 +6251,20 @@
             "recipient": "0x1a361e9ea247295a46d557d599f61acf52fc0973",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -6124,11 +6390,21 @@
             "recipient": "0x6c852f443a96832c458f3bd7bf39516a9cdb572c",
             "rawAmount": "309506193644575374893278053",
             "formattedAmount": "309506193.644575374893278053 BP (309506193644575374893278053 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "309506193644575374893278053",
+            "requestedFormatted": "309506193.644575374893278053 BP",
+            "sourceBalanceRaw": "309506193644575374893278053",
+            "sourceBalanceFormatted": "309506193.644575374893278053 BP",
+            "amountAtRiskRaw": "309506193644575374893278053",
+            "amountAtRiskFormatted": "309506193.644575374893278053 BP",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -6272,7 +6548,15 @@
             "recipient": "0xdc479dedb2c5b5011f3d23f5de1e9c0acf0fb78f",
             "rawAmount": "300000000000000000000000831",
             "formattedAmount": "300000000.000000000000000831 CEASE (300000000000000000000000831 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "300000000000000000000000831",
+            "requestedFormatted": "300000000.000000000000000831 CEASE",
+            "sourceBalanceRaw": "300000000000000000000000831",
+            "sourceBalanceFormatted": "300000000.000000000000000831 CEASE",
+            "amountAtRiskRaw": "300000000000000000000000831",
+            "amountAtRiskFormatted": "300000000.000000000000000831 CEASE",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -6283,11 +6567,21 @@
             "recipient": "0xdc479dedb2c5b5011f3d23f5de1e9c0acf0fb78f",
             "rawAmount": "623674968870024486",
             "formattedAmount": "0.623674968870024486 WETH (623674968870024486 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "623674968870024486",
+            "requestedFormatted": "0.623674968870024486 WETH",
+            "sourceBalanceRaw": "623674968870024486",
+            "sourceBalanceFormatted": "0.623674968870024486 WETH",
+            "amountAtRiskRaw": "623674968870024486",
+            "amountAtRiskFormatted": "0.623674968870024486 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -6412,11 +6706,21 @@
             "recipient": "0xf99e2224971d2b136a683720343797c123cc5242",
             "rawAmount": "235184873874295690469069836",
             "formattedAmount": "235184873.874295690469069836 HUM (235184873874295690469069836 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "235184873874295690469069836",
+            "requestedFormatted": "235184873.874295690469069836 HUM",
+            "sourceBalanceRaw": "235184873874295690469069836",
+            "sourceBalanceFormatted": "235184873.874295690469069836 HUM",
+            "amountAtRiskRaw": "235184873874295690469069836",
+            "amountAtRiskFormatted": "235184873.874295690469069836 HUM",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -6560,7 +6864,15 @@
             "recipient": "0x9c42c45f5f72419f4d1576b01f3ac22b4953a2d3",
             "rawAmount": "300000000000000000000002736",
             "formattedAmount": "300000000.000000000000002736 AISG (300000000000000000000002736 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "300000000000000000000002736",
+            "requestedFormatted": "300000000.000000000000002736 AISG",
+            "sourceBalanceRaw": "300000000000000000000002736",
+            "sourceBalanceFormatted": "300000000.000000000000002736 AISG",
+            "amountAtRiskRaw": "300000000000000000000002736",
+            "amountAtRiskFormatted": "300000000.000000000000002736 AISG",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -6571,11 +6883,21 @@
             "recipient": "0x9c42c45f5f72419f4d1576b01f3ac22b4953a2d3",
             "rawAmount": "699692628425592646",
             "formattedAmount": "0.699692628425592646 WETH (699692628425592646 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "699692628425592646",
+            "requestedFormatted": "0.699692628425592646 WETH",
+            "sourceBalanceRaw": "699692628425592646",
+            "sourceBalanceFormatted": "0.699692628425592646 WETH",
+            "amountAtRiskRaw": "699692628425592646",
+            "amountAtRiskFormatted": "0.699692628425592646 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -6700,11 +7022,21 @@
             "recipient": "0x48c45deb9c3f0f51a06fcfc2ae02ea4dd76aedd3",
             "rawAmount": "108279381684634250843599204",
             "formattedAmount": "108279381.684634250843599204 PLAY (108279381684634250843599204 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "108279381684634250843599204",
+            "requestedFormatted": "108279381.684634250843599204 PLAY",
+            "sourceBalanceRaw": "108279381684634250843599204",
+            "sourceBalanceFormatted": "108279381.684634250843599204 PLAY",
+            "amountAtRiskRaw": "108279381684634250843599204",
+            "amountAtRiskFormatted": "108279381.684634250843599204 PLAY",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -6829,11 +7161,21 @@
             "recipient": "0xd18228272836d4733cfd424ab54c33a099910aac",
             "rawAmount": "134810466751141605676920562",
             "formattedAmount": "134810466.751141605676920562 VIBE (134810466751141605676920562 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "134810466751141605676920562",
+            "requestedFormatted": "134810466.751141605676920562 VIBE",
+            "sourceBalanceRaw": "134810466751141605676920562",
+            "sourceBalanceFormatted": "134810466.751141605676920562 VIBE",
+            "amountAtRiskRaw": "134810466751141605676920562",
+            "amountAtRiskFormatted": "134810466.751141605676920562 VIBE",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -7014,7 +7356,15 @@
             "recipient": "0x5f3b5a5bac4653de481e1b64eccfdd32d7f28342",
             "rawAmount": "335240813650382981797245236",
             "formattedAmount": "335240813.650382981797245236 TRIG (335240813650382981797245236 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "335240813650382981797245236",
+            "requestedFormatted": "335240813.650382981797245236 TRIG",
+            "sourceBalanceRaw": "335240813650382981797245236",
+            "sourceBalanceFormatted": "335240813.650382981797245236 TRIG",
+            "amountAtRiskRaw": "335240813650382981797245236",
+            "amountAtRiskFormatted": "335240813.650382981797245236 TRIG",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -7025,7 +7375,30 @@
             "recipient": "0x530b259ad0e622b3620abffa87962f0739cb2663",
             "rawAmount": "48806564154933113935103",
             "formattedAmount": "48806.564154933113935103 UNI-V2 (48806564154933113935103 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "48806564154933113935103",
+            "requestedFormatted": "48806.564154933113935103 UNI-V2",
+            "sourceBalanceRaw": "48806564154933113935103",
+            "sourceBalanceFormatted": "48806.564154933113935103 UNI-V2",
+            "amountAtRiskRaw": "48806564154933113935103",
+            "amountAtRiskFormatted": "48806.564154933113935103 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "51375330689403277827424",
+            "lpUnderlying": [
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "3939707088731778082",
+                "formattedAmount": "3.939707088731778082 WETH"
+              },
+              {
+                "asset": "0xc6BA6C929A1CC27592EcCfd8ABDB7F8d892D8D6f",
+                "assetSymbol": "TRIG",
+                "rawAmount": "610987437892289444432109128",
+                "formattedAmount": "610987437.892289444432109128 TRIG"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -7036,12 +7409,20 @@
             "recipient": "0x5f3b5a5bac4653de481e1b64eccfdd32d7f28342",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -7223,7 +7604,15 @@
             "recipient": "0x2399fa4f7c2ce5f86297424b7075dcef08ffb5f2",
             "rawAmount": "301299287567089239622068035",
             "formattedAmount": "301299287.567089239622068035 AICHKI (301299287567089239622068035 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "301299287567089239622068035",
+            "requestedFormatted": "301299287.567089239622068035 AICHKI",
+            "sourceBalanceRaw": "301299287567089239622068035",
+            "sourceBalanceFormatted": "301299287.567089239622068035 AICHKI",
+            "amountAtRiskRaw": "301299287567089239622068035",
+            "amountAtRiskFormatted": "301299287.567089239622068035 AICHKI",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -7234,7 +7623,30 @@
             "recipient": "0x19b046ee58911f44ad88207463f47b66691669b5",
             "rawAmount": "50154336004023177309293",
             "formattedAmount": "50154.336004023177309293 UNI-V2 (50154336004023177309293 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "50154336004023177309293",
+            "requestedFormatted": "50154.336004023177309293 UNI-V2",
+            "sourceBalanceRaw": "50154336004023177309293",
+            "sourceBalanceFormatted": "50154.336004023177309293 UNI-V2",
+            "amountAtRiskRaw": "50154336004023177309293",
+            "amountAtRiskFormatted": "50154.336004023177309293 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "50154336004023177310293",
+            "lpUnderlying": [
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "4284475134830874703",
+                "formattedAmount": "4.284475134830874703 WETH"
+              },
+              {
+                "asset": "0x5aF2fc46eaf49dCE28e7B2FC6F6D7c13412cf52b",
+                "assetSymbol": "AICHKI",
+                "rawAmount": "592210954162269831078095987",
+                "formattedAmount": "592210954.162269831078095987 AICHKI"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -7245,12 +7657,20 @@
             "recipient": "0x2399fa4f7c2ce5f86297424b7075dcef08ffb5f2",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -7432,7 +7852,15 @@
             "recipient": "0xf90d00952d163d34d9a2b1178cef2b2ab5034c1d",
             "rawAmount": "333368218818796395218217022",
             "formattedAmount": "333368218.818796395218217022 L0NG (333368218818796395218217022 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "333368218818796395218217022",
+            "requestedFormatted": "333368218.818796395218217022 L0NG",
+            "sourceBalanceRaw": "333368218818796395218217022",
+            "sourceBalanceFormatted": "333368218.818796395218217022 L0NG",
+            "amountAtRiskRaw": "333368218818796395218217022",
+            "amountAtRiskFormatted": "333368218.818796395218217022 L0NG",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -7443,7 +7871,30 @@
             "recipient": "0xd0450fa4011b2f98ac7f86174c6496243f32626f",
             "rawAmount": "48535476590604563865604",
             "formattedAmount": "48535.476590604563865604 UNI-V2 (48535476590604563865604 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "48535476590604563865604",
+            "requestedFormatted": "48535.476590604563865604 UNI-V2",
+            "sourceBalanceRaw": "48535476590604563865604",
+            "sourceBalanceFormatted": "48535.476590604563865604 UNI-V2",
+            "amountAtRiskRaw": "48535476590604563865604",
+            "amountAtRiskFormatted": "48535.476590604563865604 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "48535476590604563866604",
+            "lpUnderlying": [
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "4315870085496617514",
+                "formattedAmount": "4.315870085496617514 WETH"
+              },
+              {
+                "asset": "0x8dDEFA783D0130683BE2E017cc0A18E0Eb602738",
+                "assetSymbol": "L0NG",
+                "rawAmount": "556580255716015342437793544",
+                "formattedAmount": "556580255.716015342437793544 L0NG"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -7454,12 +7905,20 @@
             "recipient": "0xf90d00952d163d34d9a2b1178cef2b2ab5034c1d",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -7641,7 +8100,15 @@
             "recipient": "0xe3946d5533d283d1b4169ed98d821a87542f5cd6",
             "rawAmount": "342325180785020209271057634",
             "formattedAmount": "342325180.785020209271057634 HIGH (342325180785020209271057634 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "342325180785020209271057634",
+            "requestedFormatted": "342325180.785020209271057634 HIGH",
+            "sourceBalanceRaw": "342325180785020209271057634",
+            "sourceBalanceFormatted": "342325180.785020209271057634 HIGH",
+            "amountAtRiskRaw": "342325180785020209271057634",
+            "amountAtRiskFormatted": "342325180.785020209271057634 HIGH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -7652,7 +8119,30 @@
             "recipient": "0x1c6ef5a3ecb9b136c57b9be3841a7db98d551280",
             "rawAmount": "48160703549060074713979",
             "formattedAmount": "48160.703549060074713979 UNI-V2 (48160703549060074713979 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "48160703549060074713979",
+            "requestedFormatted": "48160.703549060074713979 UNI-V2",
+            "sourceBalanceRaw": "48160703549060074713979",
+            "sourceBalanceFormatted": "48160.703549060074713979 UNI-V2",
+            "amountAtRiskRaw": "48160703549060074713979",
+            "amountAtRiskFormatted": "48160.703549060074713979 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "48160703549060074714979",
+            "lpUnderlying": [
+              {
+                "asset": "0x3Bc3d77373Ff457eDf4E465712a37aC1cDc3D99d",
+                "assetSymbol": "HIGH",
+                "rawAmount": "522161513898494338279120318",
+                "formattedAmount": "522161513.898494338279120318 HIGH"
+              },
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "4462123046280052541",
+                "formattedAmount": "4.462123046280052541 WETH"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -7663,12 +8153,20 @@
             "recipient": "0xe3946d5533d283d1b4169ed98d821a87542f5cd6",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -7850,7 +8348,15 @@
             "recipient": "0xab9a35b69bc265e12ac4041e626973100ab7301d",
             "rawAmount": "347684489888666271705810948",
             "formattedAmount": "347684489.888666271705810948 SHORT (347684489888666271705810948 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "347684489888666271705810948",
+            "requestedFormatted": "347684489.888666271705810948 SHORT",
+            "sourceBalanceRaw": "347684489888666271705810948",
+            "sourceBalanceFormatted": "347684489.888666271705810948 SHORT",
+            "amountAtRiskRaw": "347684489888666271705810948",
+            "amountAtRiskFormatted": "347684489.888666271705810948 SHORT",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -7861,7 +8367,30 @@
             "recipient": "0x9151cadc95de6dce1cf66b69cc65891a7a814bb8",
             "rawAmount": "47713345265609492899367",
             "formattedAmount": "47713.345265609492899367 UNI-V2 (47713345265609492899367 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "47713345265609492899367",
+            "requestedFormatted": "47713.345265609492899367 UNI-V2",
+            "sourceBalanceRaw": "47713345265609492899367",
+            "sourceBalanceFormatted": "47713.345265609492899367 UNI-V2",
+            "amountAtRiskRaw": "47713345265609492899367",
+            "amountAtRiskFormatted": "47713.345265609492899367 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "50224573963799466210860",
+            "lpUnderlying": [
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "4486336847616608371",
+                "formattedAmount": "4.486336847616608371 WETH"
+              },
+              {
+                "asset": "0xd705B18Dc0E3020e105b681Db5814Bd20dBEc929",
+                "assetSymbol": "SHORT",
+                "rawAmount": "514972054567092740730216542",
+                "formattedAmount": "514972054.567092740730216542 SHORT"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -7872,12 +8401,20 @@
             "recipient": "0xab9a35b69bc265e12ac4041e626973100ab7301d",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -8059,7 +8596,15 @@
             "recipient": "0xd4e3713c4fd0f6d52c47a1aca104e3c2f3bc9415",
             "rawAmount": "345246997739575723428251584",
             "formattedAmount": "345246997.739575723428251584 FIRST (345246997739575723428251584 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "345246997739575723428251584",
+            "requestedFormatted": "345246997.739575723428251584 FIRST",
+            "sourceBalanceRaw": "345246997739575723428251584",
+            "sourceBalanceFormatted": "345246997.739575723428251584 FIRST",
+            "amountAtRiskRaw": "345246997739575723428251584",
+            "amountAtRiskFormatted": "345246997.739575723428251584 FIRST",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -8070,7 +8615,30 @@
             "recipient": "0xb0d262d8c674f8f3041975f4498fe58c7d1997a9",
             "rawAmount": "47864785257206578450448",
             "formattedAmount": "47864.785257206578450448 UNI-V2 (47864785257206578450448 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "47864785257206578450448",
+            "requestedFormatted": "47864.785257206578450448 UNI-V2",
+            "sourceBalanceRaw": "47864785257206578450448",
+            "sourceBalanceFormatted": "47864.785257206578450448 UNI-V2",
+            "amountAtRiskRaw": "47864785257206578450448",
+            "amountAtRiskFormatted": "47864.785257206578450448 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "50383984481270082580418",
+            "lpUnderlying": [
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "4570804497286804782",
+                "formattedAmount": "4.570804497286804782 WETH"
+              },
+              {
+                "asset": "0xf6C734187c0902654bFDcFA8368D402118110fA0",
+                "assetSymbol": "FIRST",
+                "rawAmount": "540659219302935073779653266",
+                "formattedAmount": "540659219.302935073779653266 FIRST"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -8081,12 +8649,20 @@
             "recipient": "0xd4e3713c4fd0f6d52c47a1aca104e3c2f3bc9415",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -8268,7 +8844,15 @@
             "recipient": "0xa852d88cf2d8b6e732bfb19720ce468e709c1d0c",
             "rawAmount": "348820871797848540586659717",
             "formattedAmount": "348820871.797848540586659717 BOI (348820871797848540586659717 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "348820871797848540586659717",
+            "requestedFormatted": "348820871.797848540586659717 BOI",
+            "sourceBalanceRaw": "348820871797848540586659717",
+            "sourceBalanceFormatted": "348820871.797848540586659717 BOI",
+            "amountAtRiskRaw": "348820871797848540586659717",
+            "amountAtRiskFormatted": "348820871.797848540586659717 BOI",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -8279,7 +8863,30 @@
             "recipient": "0x0e0dfce0506e26a4178910e4a345263f1fb9ed48",
             "rawAmount": "47422123242919268032916",
             "formattedAmount": "47422.123242919268032916 UNI-V2 (47422123242919268032916 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "47422123242919268032916",
+            "requestedFormatted": "47422.123242919268032916 UNI-V2",
+            "sourceBalanceRaw": "47422123242919268032916",
+            "sourceBalanceFormatted": "47422.123242919268032916 UNI-V2",
+            "amountAtRiskRaw": "47422123242919268032916",
+            "amountAtRiskFormatted": "47422.123242919268032916 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "49918024466230808456701",
+            "lpUnderlying": [
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "4604148745455168452",
+                "formattedAmount": "4.604148745455168452 WETH"
+              },
+              {
+                "asset": "0x9273C3B8e8E7071835f366F02aED0d25C3540c17",
+                "assetSymbol": "BOI",
+                "rawAmount": "491241762735433263563680209",
+                "formattedAmount": "491241762.735433263563680209 BOI"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -8290,12 +8897,20 @@
             "recipient": "0xa852d88cf2d8b6e732bfb19720ce468e709c1d0c",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -8477,7 +9092,15 @@
             "recipient": "0xe5c1f9f870ffb04287895d52c4a97c9db941f779",
             "rawAmount": "351358796623816203141678128",
             "formattedAmount": "351358796.623816203141678128 KAIKU (351358796623816203141678128 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "351358796623816203141678128",
+            "requestedFormatted": "351358796.623816203141678128 KAIKU",
+            "sourceBalanceRaw": "351358796623816203141678128",
+            "sourceBalanceFormatted": "351358796.623816203141678128 KAIKU",
+            "amountAtRiskRaw": "351358796623816203141678128",
+            "amountAtRiskFormatted": "351358796.623816203141678128 KAIKU",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -8488,7 +9111,30 @@
             "recipient": "0x4c9498a3f36709ee57b1b7c4b440d8481a1b9f79",
             "rawAmount": "47306483190835289966976",
             "formattedAmount": "47306.483190835289966976 UNI-V2 (47306483190835289966976 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "47306483190835289966976",
+            "requestedFormatted": "47306.483190835289966976 UNI-V2",
+            "sourceBalanceRaw": "47306483190835289966976",
+            "sourceBalanceFormatted": "47306.483190835289966976 UNI-V2",
+            "amountAtRiskRaw": "47306483190835289966976",
+            "amountAtRiskFormatted": "47306.483190835289966976 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "47306483190835289967976",
+            "lpUnderlying": [
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "5339540426983724747",
+                "formattedAmount": "5.339540426983724747 WETH"
+              },
+              {
+                "asset": "0xeC54FF32f5E2e0136849227f19cAbEE513Bd755F",
+                "assetSymbol": "KAIKU",
+                "rawAmount": "507195378952796676886137937",
+                "formattedAmount": "507195378.952796676886137937 KAIKU"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -8499,12 +9145,20 @@
             "recipient": "0xe5c1f9f870ffb04287895d52c4a97c9db941f779",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -8686,7 +9340,15 @@
             "recipient": "0x7d20cc94cb96f3d6710daf7cec8aa401c50c3443",
             "rawAmount": "343643068407055746402244708",
             "formattedAmount": "343643068.407055746402244708 LONG (343643068407055746402244708 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "343643068407055746402244708",
+            "requestedFormatted": "343643068.407055746402244708 LONG",
+            "sourceBalanceRaw": "343643068407055746402244708",
+            "sourceBalanceFormatted": "343643068.407055746402244708 LONG",
+            "amountAtRiskRaw": "343643068407055746402244708",
+            "amountAtRiskFormatted": "343643068.407055746402244708 LONG",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           },
           {
             "riskCategory": "lp-token-transfer",
@@ -8697,7 +9359,30 @@
             "recipient": "0x11a8f83e19c411b51a4ad8b7ef46691708d9252b",
             "rawAmount": "47985992499727428660345",
             "formattedAmount": "47985.992499727428660345 UNI-V2 (47985992499727428660345 raw)",
-            "actionIndex": 1
+            "actionIndex": 1,
+            "requestedRaw": "47985992499727428660345",
+            "requestedFormatted": "47985.992499727428660345 UNI-V2",
+            "sourceBalanceRaw": "47985992499727428660345",
+            "sourceBalanceFormatted": "47985.992499727428660345 UNI-V2",
+            "amountAtRiskRaw": "47985992499727428660345",
+            "amountAtRiskFormatted": "47985.992499727428660345 UNI-V2",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068",
+            "lpTotalSupplyRaw": "50511571052344661748731",
+            "lpUnderlying": [
+              {
+                "asset": "0x2F920a96217780705eC4d71ca3d670fA94eA0B51",
+                "assetSymbol": "LONG",
+                "rawAmount": "472287451086902526812720535",
+                "formattedAmount": "472287451.086902526812720535 LONG"
+              },
+              {
+                "asset": "0x4200000000000000000000000000000000000006",
+                "assetSymbol": "WETH",
+                "rawAmount": "5449200340395087686",
+                "formattedAmount": "5.449200340395087686 WETH"
+              }
+            ]
           },
           {
             "riskCategory": "direct-erc20-transfer",
@@ -8708,12 +9393,20 @@
             "recipient": "0x7d20cc94cb96f3d6710daf7cec8aa401c50c3443",
             "rawAmount": "1",
             "formattedAmount": "0.000000000000000001 WETH (1 raw)",
-            "actionIndex": 3
+            "actionIndex": 3,
+            "requestedRaw": "1",
+            "requestedFormatted": "0.000000000000000001 WETH",
+            "sourceBalanceRaw": "1",
+            "sourceBalanceFormatted": "0.000000000000000001 WETH",
+            "amountAtRiskRaw": "1",
+            "amountAtRiskFormatted": "0.000000000000000001 WETH",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
         ]
       }
     },
@@ -8839,11 +9532,21 @@
             "recipient": "0xd07b02afaa9d789ea39a1687c84a67f1041abf51",
             "rawAmount": "665645606103390636575231126",
             "formattedAmount": "665645606.103390636575231126 GOLDI (665645606103390636575231126 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "665645606103390636575231126",
+            "requestedFormatted": "665645606.103390636575231126 GOLDI",
+            "sourceBalanceRaw": "665645606103390636575231126",
+            "sourceBalanceFormatted": "665645606.103390636575231126 GOLDI",
+            "amountAtRiskRaw": "665645606103390636575231126",
+            "amountAtRiskFormatted": "665645606.103390636575231126 GOLDI",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -8968,11 +9671,21 @@
             "recipient": "0x7ca8f20e55caeeeef0aa4c7414db95092e45346f",
             "rawAmount": "509037119746535561679565726",
             "formattedAmount": "509037119.746535561679565726 FLOPS (509037119746535561679565726 raw)",
-            "actionIndex": 0
+            "actionIndex": 0,
+            "requestedRaw": "509037119746535561679565726",
+            "requestedFormatted": "509037119.746535561679565726 FLOPS",
+            "sourceBalanceRaw": "509037119746535561679565726",
+            "sourceBalanceFormatted": "509037119.746535561679565726 FLOPS",
+            "amountAtRiskRaw": "509037119746535561679565726",
+            "amountAtRiskFormatted": "509037119.746535561679565726 FLOPS",
+            "amountShareOfSourceBalance": "100%",
+            "blockNumber": "47991068"
           }
         ],
         "saleProceeds": [],
-        "notes": []
+        "notes": [
+          "Current at-risk amounts are populated from cached Base balance/reserve reads."
+        ]
       }
     },
     {
@@ -9831,7 +10544,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "LP transfer candidate; live LP balance and underlying reserve math is not populated for this proposal."
         ]
       }
     },
@@ -10385,7 +11098,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "LP transfer candidate; live LP balance and underlying reserve math should be refreshed before execution."
+          "LP transfer candidate; live LP balance and underlying reserve math is not populated for this proposal."
         ]
       }
     },

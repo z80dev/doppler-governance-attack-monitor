@@ -568,7 +568,8 @@
         ['Buy back and burn Q1', summary.attackDescriptionMatches],
         ['Exact actions', summary.attackExactActionMatches],
         ['Action shape', summary.attackShapeMatches],
-        ['WETH proceeds', summary.confirmedWethProceeds]
+        ['WETH proceeds', summary.confirmedWethProceeds],
+        ['Open WETH at risk', summary.openWethAtRisk]
       ].map(([label, count]) => '<span class="chip reason">' + escapeHtml(label) + ' · ' + count + '</span>').join('');
       els.chainChips.innerHTML = state.payload.summary.chains.map((chain) => {
         return '<span class="chip">' + escapeHtml(chain.chainName) + ' · ' + chain.count + '</span>';
@@ -733,10 +734,23 @@
     }
 
     function renderImpact(impact) {
-      const amount = impact.formattedAmount || impact.rawAmount || 'unknown amount';
+      const amount = impact.amountAtRiskFormatted || impact.formattedAmount || impact.rawAmount || 'unknown amount';
       const asset = impact.assetSymbol ? escapeHtml(impact.assetSymbol) : code(shorten(impact.asset, 8, 6));
       const recipient = impact.recipient ? ' -> ' + code(shorten(impact.recipient, 8, 6)) : '';
-      return '<span>' + code(amount) + ' ' + asset + ' · ' + escapeHtml(impact.riskCategory) + recipient + '</span>';
+      const parts = [
+        code(amount) + ' ' + asset,
+        escapeHtml(impact.riskCategory),
+        recipient,
+        impact.requestedFormatted ? 'requested ' + code(impact.requestedFormatted) : '',
+        impact.sourceBalanceFormatted ? 'timelock balance ' + code(impact.sourceBalanceFormatted) : '',
+        impact.amountShareOfSourceBalance ? 'share ' + code(impact.amountShareOfSourceBalance) : '',
+        impact.blockNumber ? 'block ' + code(impact.blockNumber) : ''
+      ].filter(Boolean);
+      const underlying = (impact.lpUnderlying || []).map((entry) => {
+        const label = entry.assetSymbol ? escapeHtml(entry.assetSymbol) : code(shorten(entry.asset, 8, 6));
+        return code(entry.formattedAmount) + ' ' + label;
+      });
+      return '<span>' + parts.join(' · ') + (underlying.length ? '<br><span class="meta">LP underlying at risk: ' + underlying.join(' · ') + '</span>' : '') + '</span>';
     }
 
     function renderSaleProceeds(proceeds) {
@@ -758,7 +772,16 @@
         impact.source,
         impact.recipient || '',
         impact.rawAmount || '',
-        impact.formattedAmount || ''
+        impact.formattedAmount || '',
+        impact.requestedFormatted || '',
+        impact.sourceBalanceFormatted || '',
+        impact.amountAtRiskFormatted || '',
+        impact.amountShareOfSourceBalance || '',
+        ...(impact.lpUnderlying || []).flatMap((entry) => [
+          entry.asset,
+          entry.assetSymbol || '',
+          entry.formattedAmount
+        ])
       ];
     }
 
