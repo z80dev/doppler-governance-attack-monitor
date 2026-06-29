@@ -2,7 +2,7 @@
   "statePath": "./data/alchemy-base-unichain-ink-2w-state.json",
   "stateFile": {
     "exists": true,
-    "updatedAt": "2026-06-29T22:00:54.110Z",
+    "updatedAt": "2026-06-29T22:08:11.893Z",
     "sizeBytes": 958230
   },
   "summary": {
@@ -18,7 +18,7 @@
     "openAtRisk": 29,
     "lpCustodyCandidates": 14,
     "governanceControlDamage": 6,
-    "confirmedWethProceeds": "3.814901531119064624",
+    "confirmedWethProceeds": "15.041498026389724977",
     "chains": [
       {
         "chainId": 8453,
@@ -325,7 +325,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -657,7 +657,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -791,7 +791,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -925,7 +925,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -1059,7 +1059,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -1193,7 +1193,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -1327,7 +1327,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -1461,7 +1461,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -1595,7 +1595,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -1729,7 +1729,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -1863,7 +1863,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -1997,7 +1997,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -2131,7 +2131,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -2750,7 +2750,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -2914,7 +2914,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -3048,7 +3048,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -3303,7 +3303,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -3491,7 +3491,7 @@
         "atRisk": [],
         "saleProceeds": [],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "Executed transfer candidate; no WETH sale proceeds found in the current cached Base enrichment."
         ]
       }
     },
@@ -4647,9 +4647,21 @@
           }
         ],
         "atRisk": [],
-        "saleProceeds": [],
+        "saleProceeds": [
+          {
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "rawAmount": "71199910719532990",
+            "formattedAmount": "0.07119991071953299 WETH",
+            "from": "0x8788c111912c0345Dd302Ad844Ac21E2158cb7c0",
+            "to": "0x61a73b9Efa574E4F344c25Ee5FA31448769E7B6E",
+            "venue": "0x8788c111912c0345Dd302Ad844Ac21E2158cb7c0",
+            "txHash": "0xc67c4fcb1149439f21fe0081c0d8d3f1388245b28b5be314da1da3c50b3f9e12",
+            "blockNumber": "47985532"
+          }
+        ],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "WETH sale proceeds detected from cached Base execution/follow-up transfer logs."
         ]
       }
     },
@@ -4781,9 +4793,21 @@
           }
         ],
         "atRisk": [],
-        "saleProceeds": [],
+        "saleProceeds": [
+          {
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "rawAmount": "2929695587858115231",
+            "formattedAmount": "2.929695587858115231 WETH",
+            "from": "0xf427872a98B2c8A038F06F4209CD37262992ce4c",
+            "to": "0x3db27Dbff06E7De264a9dbFFb736F7994b550982",
+            "venue": "0xf427872a98B2c8A038F06F4209CD37262992ce4c",
+            "txHash": "0x4a08c0500f791fabca94d6eb67cffe7ab8bacf83b0f791f09576bcac35e03326",
+            "blockNumber": "47985501"
+          }
+        ],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "WETH sale proceeds detected from cached Base execution/follow-up transfer logs."
         ]
       }
     },
@@ -4915,9 +4939,21 @@
           }
         ],
         "atRisk": [],
-        "saleProceeds": [],
+        "saleProceeds": [
+          {
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "rawAmount": "227485398281142641",
+            "formattedAmount": "0.227485398281142641 WETH",
+            "from": "0x326880462a5145B52881E0BD1b09e2087DBe5585",
+            "to": "0xB72657ca7504E388387C5A88BB7515F8BC759F0C",
+            "venue": "0x326880462a5145B52881E0BD1b09e2087DBe5585",
+            "txHash": "0x0abd7c6ce0de9ccd81cb42a2408ff2ad12674ff0133d5804d9286b05edd321cd",
+            "blockNumber": "47985471"
+          }
+        ],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "WETH sale proceeds detected from cached Base execution/follow-up transfer logs."
         ]
       }
     },
@@ -9433,14 +9469,15 @@
             "assetSymbol": "WETH",
             "rawAmount": "3814901531119064624",
             "formattedAmount": "3.814901531119064624 WETH",
-            "from": "0xCa24692b0A6491bE12540a6De3478b0517EF64F4",
-            "to": "0x8A7EE22b757a986Cd9aDe1e7e2a37E7a0850A1cd",
+            "from": "0x49D42560E3751ceADF49689E53222DcB5058bD3e",
+            "to": "0xCa24692b0A6491bE12540a6De3478b0517EF64F4",
             "venue": "0x49D42560E3751ceADF49689E53222DcB5058bD3e",
-            "txHash": "0x1b1a614f0a916117d01a249d9873eafc89f90256586a9e3349bbfb597b250029"
+            "txHash": "0x1b1a614f0a916117d01a249d9873eafc89f90256586a9e3349bbfb597b250029",
+            "blockNumber": "47977869"
           }
         ],
         "notes": [
-          "Confirmed c transfer-and-sale fixture from governance exploit analysis doc."
+          "WETH sale proceeds detected from cached Base execution/follow-up transfer logs."
         ]
       }
     },
@@ -9626,9 +9663,21 @@
           }
         ],
         "atRisk": [],
-        "saleProceeds": [],
+        "saleProceeds": [
+          {
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "rawAmount": "2044986333520156161",
+            "formattedAmount": "2.044986333520156161 WETH",
+            "from": "0xB948985d1A8814F0EA5757Ec03dd50425e84B540",
+            "to": "0xb88cC4d799F056062472eda775096a5B544D426e",
+            "venue": "0xB948985d1A8814F0EA5757Ec03dd50425e84B540",
+            "txHash": "0xcd6b6f6f8156d3f0f976c1f27d629cf4ef81b0d7e6a12bf046bf420e4c6c53b5",
+            "blockNumber": "47891251"
+          }
+        ],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "WETH sale proceeds detected from cached Base execution/follow-up transfer logs."
         ]
       }
     },
@@ -9968,9 +10017,21 @@
           }
         ],
         "atRisk": [],
-        "saleProceeds": [],
+        "saleProceeds": [
+          {
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "rawAmount": "1396153892959270112",
+            "formattedAmount": "1.396153892959270112 WETH",
+            "from": "0x7F16233EC892084828b783218eEFAA4fd84a4eaE",
+            "to": "0x94606f3ff7907418C0d7Bf7D92fB16db3B4364F5",
+            "venue": "0x7F16233EC892084828b783218eEFAA4fd84a4eaE",
+            "txHash": "0xcabcdaeea711aad422d17ab4130099d95bc87601df192bfe872536ee69b8b6f3",
+            "blockNumber": "47883205"
+          }
+        ],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "WETH sale proceeds detected from cached Base execution/follow-up transfer logs."
         ]
       }
     },
@@ -10156,9 +10217,21 @@
           }
         ],
         "atRisk": [],
-        "saleProceeds": [],
+        "saleProceeds": [
+          {
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "rawAmount": "2217690382665208771",
+            "formattedAmount": "2.217690382665208771 WETH",
+            "from": "0x9162212948620314767632d4051561cceC117d2b",
+            "to": "0xcc1a902199de200Cf5091f8F77CF83a2Dccb0543",
+            "venue": "0x9162212948620314767632d4051561cceC117d2b",
+            "txHash": "0x5ca58fb45285dcc061e592287d789f7885ec162c350c33f1946fe4d5e340a4b0",
+            "blockNumber": "47883216"
+          }
+        ],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "WETH sale proceeds detected from cached Base execution/follow-up transfer logs."
         ]
       }
     },
@@ -10498,9 +10571,21 @@
           }
         ],
         "atRisk": [],
-        "saleProceeds": [],
+        "saleProceeds": [
+          {
+            "asset": "0x4200000000000000000000000000000000000006",
+            "assetSymbol": "WETH",
+            "rawAmount": "2339384989267234447",
+            "formattedAmount": "2.339384989267234447 WETH",
+            "from": "0x6143EEE808A3694f010cc87bf36b95969932cAB1",
+            "to": "0x7A2BDA882832b16E2BB91E07bb09Eb024b42CcE0",
+            "venue": "0x6143EEE808A3694f010cc87bf36b95969932cAB1",
+            "txHash": "0xd7388d2d65b5013f8e73b4138aa347c55c2caa331bc2891ffb4f903d266840d7",
+            "blockNumber": "47883225"
+          }
+        ],
         "notes": [
-          "Executed transfer candidate; receipt-derived sale path is not embedded for this proposal yet."
+          "WETH sale proceeds detected from cached Base execution/follow-up transfer logs."
         ]
       }
     },
